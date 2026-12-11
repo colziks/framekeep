@@ -10,4 +10,4 @@ lint:
 fixtures:
 	@echo "TODO: генерация тестовых пар"
 eval:
-	@echo "TODO: запуск оценки (владельцы: Иван, Кристина)"
+	python tests/metrics/evaluation.py --annotations data/annotations/pairs.csv --split dev --config E0_absdiff --log docs/experiments/experiments_log.csv

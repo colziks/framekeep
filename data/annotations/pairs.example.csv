@@ -1,0 +1,4 @@
+pair_id,scene_id,case_type,is_negative,split,ref_path,cand_path,bbox_xywh,difficulty,scenario_ok
+ex_001,scene_a,moved,0,dev,data/samples/ex_001_ref.jpg,data/samples/ex_001_cand.jpg,"[[312,244,83,91],[540,250,80,90]]",easy,0
+ex_002,scene_a,negative,1,dev,data/samples/ex_002_ref.jpg,data/samples/ex_002_cand.jpg,[],easy,0
+ex_003,scene_b,missing,0,test,data/samples/ex_003_ref.jpg,data/samples/ex_003_cand.jpg,"[[700,380,90,50]]",medium,0
