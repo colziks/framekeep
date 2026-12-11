@@ -1,0 +1,2 @@
+// FindingsPanel — владелец: Максим
+export {};

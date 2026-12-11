@@ -1,0 +1,2 @@
+// UploadArea — владелец: Максим
+export {};

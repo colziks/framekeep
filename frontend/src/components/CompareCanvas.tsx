@@ -1,0 +1,2 @@
+// CompareCanvas — владелец: Максим
+export {};
