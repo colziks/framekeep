@@ -1,16 +1,75 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-framekeep}
+      POSTGRES_USER: ${POSTGRES_USER:-framekeep}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-framekeep}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ml:
+    build: ./ml
+    environment:
+      MODEL_MODE: ${MODEL_MODE:-classical}
+      WORK_WIDTH: ${WORK_WIDTH:-960}
+      SEED: ${SEED:-42}
+      UPLOADS_DIR: /data/uploads
+      ARTIFACTS_DIR: /data/artifacts
+    volumes:
+      - frame_uploads:/data/uploads:ro
+      - ml_artifacts:/data/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   backend:
     build: ./backend
-    env_file: .env.example
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml:
+        condition: service_healthy
     environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-framekeep}
+      POSTGRES_USER: ${POSTGRES_USER:-framekeep}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-framekeep}
+      ML_BASE_URL: http://ml:8001
+      MODEL_MODE: ${MODEL_MODE:-classical}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-30}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
       UPLOADS_DIR: /data/uploads
-      DB_PATH: /data/framekeep.db
+      ARTIFACTS_DIR: /data/artifacts
     volumes:
-      - fk_data:/data
-    ports: ["8000:8000"]
+      - frame_uploads:/data/uploads
+      - ml_artifacts:/data/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   frontend:
     build: ./frontend
-    ports: ["5173:5173"]
-    depends_on: [backend]
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+
 volumes:
-  fk_data:
+  postgres_data:
+  frame_uploads:
+  ml_artifacts:

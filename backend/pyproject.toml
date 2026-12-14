@@ -1,5 +1,5 @@
 [project]
-name = "framekeep"
+name = "framekeep-backend"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
@@ -7,20 +7,21 @@ dependencies = [
   "uvicorn[standard]>=0.27",
   "python-multipart>=0.0.9",
   "pydantic>=2.6",
-  "opencv-python-headless>=4.9",
-  "numpy>=1.26",
-  "scikit-image>=0.22",
+  "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.1,<4",
+  "httpx>=0.27,<1",
   "pillow>=10",
+  "PyYAML>=6,<7",
 ]
+
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "pandas>=2", "matplotlib>=3.8"]
-detector = ["torch", "ultralytics"]  # опционально; проверить лицензии (AGPL у Ultralytics)
+dev = ["pytest>=8", "ruff>=0.4", "openapi-spec-validator>=0.7,<1"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
 
 [tool.pytest.ini_options]
-pythonpath = [".", ".."]
+pythonpath = [".", "..", "../ml"]
 testpaths = ["../tests"]
 
 [tool.ruff]

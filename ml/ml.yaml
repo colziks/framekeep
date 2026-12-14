@@ -1,0 +1,426 @@
+openapi: "3.1.0"
+info:
+  title: "Framekeep ML API"
+  version: "0.1.0"
+  description: "Внутренний HTTP API для Backend. Исходники читаются из общего тома по UUID, артефакты пишутся в отдельный том."
+servers:
+  - url: "http://ml:8001"
+tags:
+  - name: "Health"
+  - name: "Jobs"
+paths:
+  /health:
+    get:
+      tags:
+        - "Health"
+      operationId: "health"
+      summary: "Проверить, что HTTP-процесс отвечает."
+      responses:
+        "200":
+          description: "Процесс запущен."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /api/jobs:
+    post:
+      tags:
+        - "Jobs"
+      operationId: "submit_job"
+      summary: "Поставить пару кадров в очередь анализа."
+      description: "Повтор с тем же job_id и той же парой возвращает состояние существующей задачи в текущем процессе."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobIn"
+      responses:
+        "202":
+          description: "Снимок принятой или ранее зарегистрированной задачи."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobStatus"
+        "404":
+          description: "Отсутствует исходник одного из кадров."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "У этого job_id уже зарегистрирована другая пара."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Некорректный запрос или одинаковые кадры."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/jobs/{job_id}":
+    get:
+      tags:
+        - "Jobs"
+      operationId: "get_job_status"
+      summary: "Прочитать состояние задания."
+      parameters:
+        - name: "job_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "Текущее состояние."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobStatus"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/jobs/{job_id}/result":
+    get:
+      tags:
+        - "Jobs"
+      operationId: "get_job_result"
+      summary: "Получить результат анализа."
+      parameters:
+        - name: "job_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "Анализ завершён или требуется ручное выравнивание."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobResult"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "Задание выполняется, ожидает выполнения или завершилось ошибкой."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    Health:
+      type: "object"
+      required:
+        - "status"
+        - "model_mode"
+      properties:
+        status:
+          type: "string"
+          enum:
+            - "ok"
+        model_mode:
+          type: "string"
+          enum:
+            - "classical"
+            - "detector"
+    ErrorResponse:
+      type: "object"
+      required:
+        - "detail"
+      properties:
+        detail:
+          $ref: "#/components/schemas/ErrorDetail"
+    ErrorDetail:
+      type: "object"
+      required:
+        - "code"
+        - "message"
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+    JobFailure:
+      type: "object"
+      required:
+        - "code"
+        - "message"
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+    CoordinateSpace:
+      type: "object"
+      required:
+        - "width"
+        - "height"
+        - "scale_to_original"
+      properties:
+        width:
+          type: "integer"
+          minimum: 1
+        height:
+          type: "integer"
+          minimum: 1
+        scale_to_original:
+          type: "number"
+          exclusiveMinimum: 0
+    Alignment:
+      type: "object"
+      required:
+        - "method"
+        - "status"
+        - "inliers"
+        - "inlier_ratio"
+        - "coverage"
+      properties:
+        method:
+          type: "string"
+        status:
+          type: "string"
+          enum:
+            - "ok"
+            - "needs_manual_alignment"
+        inliers:
+          type: "integer"
+          minimum: 0
+        inlier_ratio:
+          type: "number"
+          minimum: 0
+          maximum: 1
+        coverage:
+          type: "number"
+          minimum: 0
+          maximum: 1
+    FindingType:
+      type: "string"
+      enum:
+        - "visual_change"
+        - "moved"
+        - "missing"
+        - "color"
+        - "liquid_level"
+    FindingSource:
+      type: "string"
+      enum:
+        - "ssim"
+        - "absdiff"
+        - "detector"
+        - "color_hist"
+    BoundingBox:
+      type: "array"
+      description: "[x, y, w, h] в пикселях рабочего эталона A."
+      minItems: 4
+      maxItems: 4
+      prefixItems:
+        - type: "integer"
+          minimum: 0
+        - type: "integer"
+          minimum: 0
+        - type: "integer"
+          minimum: 1
+        - type: "integer"
+          minimum: 1
+      items: false
+    JobIn:
+      type: "object"
+      required:
+        - "job_id"
+        - "reference_frame_id"
+        - "candidate_frame_id"
+      properties:
+        job_id:
+          type: "string"
+          format: "uuid"
+        reference_frame_id:
+          type: "string"
+          format: "uuid"
+        candidate_frame_id:
+          type: "string"
+          format: "uuid"
+    JobState:
+      type: "string"
+      enum:
+        - "queued"
+        - "running"
+        - "done"
+        - "needs_manual_alignment"
+        - "failed"
+    JobStatus:
+      type: "object"
+      required:
+        - "job_id"
+        - "status"
+        - "error"
+      properties:
+        job_id:
+          type: "string"
+          format: "uuid"
+        status:
+          $ref: "#/components/schemas/JobState"
+        error:
+          anyOf:
+            - $ref: "#/components/schemas/JobFailure"
+            - type: "null"
+      allOf:
+        - if:
+            properties:
+              status:
+                enum:
+                  - "queued"
+                  - "running"
+                  - "done"
+                  - "needs_manual_alignment"
+            required:
+              - "status"
+          then:
+            properties:
+              error:
+                type: "null"
+        - if:
+            properties:
+              status:
+                enum:
+                  - "failed"
+            required:
+              - "status"
+          then:
+            properties:
+              error:
+                $ref: "#/components/schemas/JobFailure"
+    RawFinding:
+      type: "object"
+      required:
+        - "type"
+        - "bbox_xywh"
+        - "score"
+        - "source"
+      properties:
+        type:
+          $ref: "#/components/schemas/FindingType"
+        bbox_xywh:
+          $ref: "#/components/schemas/BoundingBox"
+        score:
+          type: "number"
+          minimum: 0
+          maximum: 1
+        source:
+          $ref: "#/components/schemas/FindingSource"
+    ArtifactKind:
+      type: "string"
+      enum:
+        - "reference"
+        - "candidate"
+        - "difference"
+    JobResult:
+      type: "object"
+      required:
+        - "job_id"
+        - "status"
+        - "algo_version"
+        - "alignment"
+        - "coordinate_space"
+        - "findings"
+        - "artifacts"
+      properties:
+        job_id:
+          type: "string"
+          format: "uuid"
+        status:
+          type: "string"
+          enum:
+            - "done"
+            - "needs_manual_alignment"
+        algo_version:
+          type: "string"
+        alignment:
+          $ref: "#/components/schemas/Alignment"
+        coordinate_space:
+          $ref: "#/components/schemas/CoordinateSpace"
+        findings:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RawFinding"
+        artifacts:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ArtifactKind"
+          uniqueItems: true
+          description: "При done содержит reference, candidate и difference. При needs_manual_alignment пуст."
+      allOf:
+        - if:
+            properties:
+              status:
+                enum:
+                  - "done"
+            required:
+              - "status"
+          then:
+            properties:
+              artifacts:
+                minItems: 3
+                maxItems: 3
+              alignment:
+                properties:
+                  status:
+                    const: "ok"
+        - if:
+            properties:
+              status:
+                enum:
+                  - "needs_manual_alignment"
+            required:
+              - "status"
+          then:
+            properties:
+              artifacts:
+                maxItems: 0
+              findings:
+                maxItems: 0
+              alignment:
+                properties:
+                  status:
+                    const: "needs_manual_alignment"

@@ -1,10 +1,9 @@
-# Замените на GitHub-логины. Имена из плана — рекомендация.
-*                      @tech-lead
-/backend/app/api/      @backend-dev
-/backend/app/db/       @backend-dev
-/backend/app/cv/       @cv-lead
-/backend/app/models/   @cv-lead @ml-metrics
-/frontend/             @frontend-lead
-/tests/metrics/        @ml-metrics @data-lead
-/data/annotations/     @data-lead
-/docs/experiments/     @ml-metrics @data-lead
+# Замените роли на GitHub-логины.
+*                          @tech-lead
+/backend/                  @backend-dev
+/ml/                       @cv-lead
+/ml/ml_app/cv/detector.py  @cv-lead @ml-metrics
+/frontend/                 @frontend-lead
+/tests/metrics/            @ml-metrics @data-lead
+/data/annotations/         @data-lead
+/docs/experiments/         @ml-metrics @data-lead

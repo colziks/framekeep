@@ -1,13 +1,35 @@
-"""Точка входа FastAPI. Владелец: Ангелина. Роуты подключают их владельцы через PR."""
+"""Сборка HTTP-приложения Backend."""
+
+from pathlib import Path
+from typing import Any
+
+import yaml
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
+from .api import comparisons, health, review, scenes
+from .api.errors import validation_error
 from .config import get_settings
 
-app = FastAPI(title="Framekeep", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(title="Framekeep Backend API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.add_exception_handler(RequestValidationError, validation_error)
+app.include_router(health.router)
+app.include_router(scenes.router)
+app.include_router(comparisons.router)
+app.include_router(review.router)
 
 
-@app.get("/health")
-def health():
-    return {"status": "ok", "model_mode": get_settings().model_mode}
+def read_openapi() -> dict[str, Any]:
+    """Загружает backend.yaml через safe_load и возвращает опубликованный HTTP-контракт."""
+    spec_path = Path(__file__).resolve().parents[1] / "backend.yaml"
+    return yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+
+
+app.openapi = read_openapi

@@ -1,0 +1,767 @@
+openapi: "3.1.0"
+info:
+  title: "Framekeep Backend API"
+  version: "0.1.0"
+  description: "Публичный API локального сценария Framekeep."
+servers:
+  - url: "http://localhost:8000"
+tags:
+  - name: "Health"
+  - name: "Scenes"
+  - name: "Comparisons"
+  - name: "Review"
+paths:
+  /health:
+    get:
+      tags:
+        - "Health"
+      operationId: "health"
+      summary: "Проверить, что HTTP-процесс отвечает."
+      responses:
+        "200":
+          description: "Процесс запущен."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /api/scenes:
+    get:
+      tags:
+        - "Scenes"
+      operationId: "list_scenes"
+      summary: "Получить список сцен."
+      responses:
+        "200":
+          description: "Список сцен."
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/Scene"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags:
+        - "Scenes"
+      operationId: "create_scene"
+      summary: "Создать сцену."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SceneIn"
+      responses:
+        "201":
+          description: "Сцена создана."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scene"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/scenes/{scene_id}/takes":
+    post:
+      tags:
+        - "Scenes"
+      operationId: "upload_take"
+      summary: "Загрузить один кадр и создать дубль."
+      parameters:
+        - name: "scene_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: "object"
+              required:
+                - "file"
+              properties:
+                file:
+                  type: "string"
+                  format: "binary"
+                timecode_ms:
+                  type: "integer"
+                  minimum: 0
+      responses:
+        "201":
+          description: "Дубль и кадр сохранены."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Frame"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: "Файл больше MAX_UPLOAD_MB."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "415":
+          description: "Допустимы только PNG, JPEG и WebP, определяемые по содержимому."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/comparisons:
+    post:
+      tags:
+        - "Comparisons"
+      operationId: "create_comparison"
+      summary: "Принять сравнение пары кадров."
+      description: "Сравнение получает UUID и стартует в состоянии queued."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComparisonIn"
+      responses:
+        "202":
+          description: "Сравнение принято."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comparison"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Некорректный запрос, одинаковые кадры или кадры разных сцен."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/comparisons/{comparison_id}":
+    get:
+      tags:
+        - "Comparisons"
+      operationId: "get_comparison"
+      summary: "Получить состояние и доступный результат сравнения."
+      parameters:
+        - name: "comparison_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "Текущее состояние сравнения."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comparison"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/comparisons/{comparison_id}/artifacts/{kind}":
+    get:
+      tags:
+        - "Comparisons"
+      operationId: "get_comparison_artifact"
+      summary: "Получить рабочее PNG-превью."
+      parameters:
+        - name: "comparison_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+        - name: "kind"
+          in: "path"
+          required: true
+          schema:
+            $ref: "#/components/schemas/ArtifactKind"
+      responses:
+        "200":
+          description: "Изображение в рабочем пространстве A."
+          content:
+            image/png:
+              schema:
+                type: "string"
+                format: "binary"
+        "404":
+          description: "Сравнение или артефакт не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/findings/{finding_id}/review":
+    patch:
+      tags:
+        - "Review"
+      operationId: "review_finding"
+      summary: "Обновить статус и комментарий замечания."
+      description: "Если comment опущен или равен null, сохранённый комментарий очищается."
+      parameters:
+        - name: "finding_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewIn"
+      responses:
+        "200":
+          description: "Актуальное замечание."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Finding"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  "/api/comparisons/{comparison_id}/report":
+    get:
+      tags:
+        - "Comparisons"
+      operationId: "get_comparison_report"
+      summary: "Выгрузить JSON-отчёт завершённого сравнения."
+      parameters:
+        - name: "comparison_id"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      responses:
+        "200":
+          description: "Снимок сравнения и текущего ревью."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComparisonReport"
+        "404":
+          description: "Объект не найден."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: "Сравнение ещё выполняется или завершилось ошибкой."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: "Запрос не прошёл валидацию."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "501":
+          description: "Операция пока доступна в виде заглушки."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    Health:
+      type: "object"
+      required:
+        - "status"
+        - "model_mode"
+      properties:
+        status:
+          type: "string"
+          enum:
+            - "ok"
+        model_mode:
+          type: "string"
+          enum:
+            - "classical"
+            - "detector"
+    ErrorResponse:
+      type: "object"
+      required:
+        - "detail"
+      properties:
+        detail:
+          $ref: "#/components/schemas/ErrorDetail"
+    ErrorDetail:
+      type: "object"
+      required:
+        - "code"
+        - "message"
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+    JobFailure:
+      type: "object"
+      required:
+        - "code"
+        - "message"
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+    CoordinateSpace:
+      type: "object"
+      required:
+        - "width"
+        - "height"
+        - "scale_to_original"
+      properties:
+        width:
+          type: "integer"
+          minimum: 1
+        height:
+          type: "integer"
+          minimum: 1
+        scale_to_original:
+          type: "number"
+          exclusiveMinimum: 0
+    Alignment:
+      type: "object"
+      required:
+        - "method"
+        - "status"
+        - "inliers"
+        - "inlier_ratio"
+        - "coverage"
+      properties:
+        method:
+          type: "string"
+        status:
+          type: "string"
+          enum:
+            - "ok"
+            - "needs_manual_alignment"
+        inliers:
+          type: "integer"
+          minimum: 0
+        inlier_ratio:
+          type: "number"
+          minimum: 0
+          maximum: 1
+        coverage:
+          type: "number"
+          minimum: 0
+          maximum: 1
+    FindingType:
+      type: "string"
+      enum:
+        - "visual_change"
+        - "moved"
+        - "missing"
+        - "color"
+        - "liquid_level"
+    FindingSource:
+      type: "string"
+      enum:
+        - "ssim"
+        - "absdiff"
+        - "detector"
+        - "color_hist"
+    BoundingBox:
+      type: "array"
+      description: "[x, y, w, h] в пикселях рабочего эталона A."
+      minItems: 4
+      maxItems: 4
+      prefixItems:
+        - type: "integer"
+          minimum: 0
+        - type: "integer"
+          minimum: 0
+        - type: "integer"
+          minimum: 1
+        - type: "integer"
+          minimum: 1
+      items: false
+    ArtifactKind:
+      type: "string"
+      enum:
+        - "reference"
+        - "candidate"
+        - "difference"
+    ArtifactLinks:
+      type: "object"
+      required:
+        - "reference"
+        - "candidate"
+        - "difference"
+      properties:
+        reference:
+          type: "string"
+        candidate:
+          type: "string"
+        difference:
+          type: "string"
+    SceneIn:
+      type: "object"
+      required:
+        - "title"
+      properties:
+        title:
+          type: "string"
+          minLength: 1
+          maxLength: 200
+        description:
+          type: "string"
+          default: ""
+    Scene:
+      type: "object"
+      required:
+        - "id"
+        - "title"
+        - "description"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        title:
+          type: "string"
+          minLength: 1
+          maxLength: 200
+        description:
+          type: "string"
+    Frame:
+      type: "object"
+      required:
+        - "id"
+        - "take_id"
+        - "width"
+        - "height"
+        - "timecode_ms"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        take_id:
+          type: "string"
+          format: "uuid"
+        width:
+          type: "integer"
+          minimum: 1
+        height:
+          type: "integer"
+          minimum: 1
+        timecode_ms:
+          anyOf:
+            - type: "integer"
+              minimum: 0
+            - type: "null"
+    ComparisonIn:
+      type: "object"
+      required:
+        - "reference_frame_id"
+        - "candidate_frame_id"
+      properties:
+        reference_frame_id:
+          type: "string"
+          format: "uuid"
+        candidate_frame_id:
+          type: "string"
+          format: "uuid"
+    ComparisonStatus:
+      type: "string"
+      enum:
+        - "queued"
+        - "running"
+        - "done"
+        - "needs_manual_alignment"
+        - "failed"
+    ReviewStatus:
+      type: "string"
+      enum:
+        - "pending"
+        - "accepted"
+        - "rejected"
+    ReviewIn:
+      type: "object"
+      required:
+        - "status"
+      properties:
+        status:
+          $ref: "#/components/schemas/ReviewStatus"
+        comment:
+          anyOf:
+            - type: "string"
+              maxLength: 2000
+            - type: "null"
+    Finding:
+      type: "object"
+      required:
+        - "id"
+        - "type"
+        - "bbox_xywh"
+        - "score"
+        - "source"
+        - "review_status"
+        - "comment"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+        type:
+          $ref: "#/components/schemas/FindingType"
+        bbox_xywh:
+          $ref: "#/components/schemas/BoundingBox"
+        score:
+          type: "number"
+          minimum: 0
+          maximum: 1
+        source:
+          $ref: "#/components/schemas/FindingSource"
+        review_status:
+          $ref: "#/components/schemas/ReviewStatus"
+        comment:
+          anyOf:
+            - type: "string"
+              maxLength: 2000
+            - type: "null"
+    Comparison:
+      type: "object"
+      required:
+        - "comparison_id"
+        - "reference_frame_id"
+        - "candidate_frame_id"
+        - "status"
+        - "algo_version"
+        - "alignment"
+        - "coordinate_space"
+        - "findings"
+        - "artifacts"
+        - "error"
+      properties:
+        comparison_id:
+          type: "string"
+          format: "uuid"
+        reference_frame_id:
+          type: "string"
+          format: "uuid"
+        candidate_frame_id:
+          type: "string"
+          format: "uuid"
+        status:
+          $ref: "#/components/schemas/ComparisonStatus"
+        algo_version:
+          anyOf:
+            - type: "string"
+            - type: "null"
+        alignment:
+          anyOf:
+            - $ref: "#/components/schemas/Alignment"
+            - type: "null"
+        coordinate_space:
+          anyOf:
+            - $ref: "#/components/schemas/CoordinateSpace"
+            - type: "null"
+        findings:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Finding"
+        artifacts:
+          anyOf:
+            - $ref: "#/components/schemas/ArtifactLinks"
+            - type: "null"
+        error:
+          anyOf:
+            - $ref: "#/components/schemas/JobFailure"
+            - type: "null"
+      allOf:
+        - if:
+            properties:
+              status:
+                enum:
+                  - "queued"
+                  - "running"
+            required:
+              - "status"
+          then:
+            properties:
+              alignment:
+                type: "null"
+              coordinate_space:
+                type: "null"
+              algo_version:
+                type: "null"
+              findings:
+                maxItems: 0
+              artifacts:
+                type: "null"
+              error:
+                type: "null"
+        - if:
+            properties:
+              status:
+                enum:
+                  - "needs_manual_alignment"
+            required:
+              - "status"
+          then:
+            properties:
+              alignment:
+                $ref: "#/components/schemas/Alignment"
+              coordinate_space:
+                $ref: "#/components/schemas/CoordinateSpace"
+              algo_version:
+                type: "string"
+              findings:
+                maxItems: 0
+              artifacts:
+                type: "null"
+              error:
+                type: "null"
+        - if:
+            properties:
+              status:
+                enum:
+                  - "done"
+            required:
+              - "status"
+          then:
+            properties:
+              alignment:
+                $ref: "#/components/schemas/Alignment"
+              coordinate_space:
+                $ref: "#/components/schemas/CoordinateSpace"
+              algo_version:
+                type: "string"
+              artifacts:
+                $ref: "#/components/schemas/ArtifactLinks"
+              error:
+                type: "null"
+        - if:
+            properties:
+              status:
+                enum:
+                  - "failed"
+            required:
+              - "status"
+          then:
+            properties:
+              findings:
+                maxItems: 0
+              artifacts:
+                type: "null"
+              error:
+                $ref: "#/components/schemas/JobFailure"
+    ReportSummary:
+      type: "object"
+      required:
+        - "pending"
+        - "accepted"
+        - "rejected"
+      properties:
+        pending:
+          type: "integer"
+          minimum: 0
+        accepted:
+          type: "integer"
+          minimum: 0
+        rejected:
+          type: "integer"
+          minimum: 0
+    ComparisonReport:
+      type: "object"
+      required:
+        - "generated_at"
+        - "comparison"
+        - "summary"
+      properties:
+        generated_at:
+          type: "string"
+          format: "date-time"
+        comparison:
+          $ref: "#/components/schemas/Comparison"
+        summary:
+          $ref: "#/components/schemas/ReportSummary"

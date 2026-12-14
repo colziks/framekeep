@@ -1,0 +1,24 @@
+[project]
+name = "framekeep-ml"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "pydantic>=2.6",
+  "opencv-python-headless>=4.9",
+  "numpy>=1.26",
+  "scikit-image>=0.22",
+  "pillow>=10",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+detector = ["torch", "ultralytics"]
+research = ["pandas>=2", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["ml_app*"]
+
+[tool.ruff]
+line-length = 110

@@ -1,13 +1,15 @@
-.PHONY: install run test lint eval fixtures
+.PHONY: install run run-ml test lint eval fixtures
 install:
-	cd backend && pip install -e ".[dev]"
+	pip install -e "backend[dev]" -e ml
 run:
 	cd backend && uvicorn app.main:app --reload
+run-ml:
+	cd ml && uvicorn ml_app.main:app --port 8001 --workers 1
 test:
 	cd backend && pytest ../tests -q
 lint:
-	ruff check backend tests
+	ruff check backend ml tests
 fixtures:
 	@echo "TODO: генерация тестовых пар"
 eval:
-	@echo "TODO: запуск оценки (владельцы: Иван, Кристина)"
+	@echo "TODO: запуск оценки"

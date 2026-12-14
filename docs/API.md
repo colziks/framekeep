@@ -1,15 +1,42 @@
-# API (план, разд. 12) — черновик контракта
-Координаты `bbox_xywh` — `[x, y, w, h]` в пикселях рабочего кадра эталона A (ширина `WORK_WIDTH`, по умолчанию 960).
+# Контракты Framekeep
 
-| Endpoint | Метод | Назначение |
+Источники HTTP-контрактов — [Backend OpenAPI](../backend/backend.yaml) и [ML OpenAPI](../ml/ml.yaml). Файлы описывают методы, параметры, DTO и допустимые ответы. Backend публикует свою спецификацию в `/openapi.json` и Swagger в `/docs`. Внутри Compose ML доступен Backend по адресу `http://ml:8001`.
+
+## Публичный Backend API
+
+| Метод | Путь | Результат |
 |---|---|---|
-| `/api/scenes` | GET / POST | список / создание сцены |
-| `/api/scenes/{id}/takes` | POST | загрузка кадра и метаданных дубля |
-| `/api/comparisons` | POST | запуск анализа по `ref_frame_id` и `candidate_frame_id` |
-| `/api/comparisons/{id}` | GET | статус, изображения, findings |
-| `/api/findings/{id}/review` | PATCH | статус и комментарий |
-| `/api/comparisons/{id}/report` | GET | JSON-отчёт |
-| `/health` | GET | статус и режим |
+| GET | `/health` | Статус HTTP-процесса и режим модели |
+| GET | `/api/scenes` | Список сцен |
+| POST | `/api/scenes` | Созданная сцена |
+| POST | `/api/scenes/{scene_id}/takes` | Загруженный кадр и UUID нового дубля |
+| POST | `/api/comparisons` | Принятое сравнение |
+| GET | `/api/comparisons/{comparison_id}` | Состояние, результат и ревью |
+| GET | `/api/comparisons/{comparison_id}/artifacts/{kind}` | Рабочее PNG |
+| PATCH | `/api/findings/{finding_id}/review` | Замечание с обновлённым ревью |
+| GET | `/api/comparisons/{comparison_id}/report` | JSON с результатом и итогами ревью |
 
-Таблицы SQLite: `scene`, `take`, `frame`, `comparison`, `finding` (поля — в плане, разд. 12).
-Правила: имя файла = uuid, путь от клиента не принимается, тип проверяется по содержимому, лимит ~30 МБ.
+Запрос создания сравнения содержит `reference_frame_id` и `candidate_frame_id`. Загрузка кадра использует multipart-поля `file` и необязательное `timecode_ms`. Backend проверяет содержимое файла и лимит `MAX_UPLOAD_MB` (30 МиБ по умолчанию).
+
+## Внутренний ML API
+
+| Метод | Путь | Результат |
+|---|---|---|
+| GET | `/health` | Статус HTTP-процесса и режим модели |
+| POST | `/api/jobs` | Текущее состояние задания на обработку |
+| GET | `/api/jobs/{job_id}` | Текущее состояние задания, включая ошибку |
+| GET | `/api/jobs/{job_id}/result` | Итог анализа или диагностика ручного выравнивания |
+
+Запрос ML содержит `job_id`, `reference_frame_id` и `candidate_frame_id`. UUID кадра однозначно задаёт имя файла на томе исходников. `job_id` совпадает с UUID сравнения. Новый процесс ML начинает с пустой очередью. При 404 состояния незавершённого задания Backend повторяет POST с тем же UUID.
+
+## Состояния и координаты
+
+- `queued` и `running` означают ожидание и выполнение. `done`, `needs_manual_alignment` и `failed` терминальны.
+- Состояние `failed` содержит `error.code` и `error.message`. Оно доступно в ручке статуса. ML result и Backend report возвращают 409 для неготовых или упавших заданий.
+- Результат `needs_manual_alignment` содержит диагностику и рабочие координаты с пустым findings. Значения `artifacts` — `[]` в ML и `null` в Backend.
+- Результат `done` содержит `alignment`, `coordinate_space`, findings и доступ к PNG `reference`, `candidate`, `difference`. До терминального результата Backend отдаёт пустой findings и `null` в полях результата.
+- `bbox_xywh` всегда равен `[x, y, w, h]` в целых пикселях рабочего кадра эталона A с началом координат в верхнем левом углу. Ширина по умолчанию задаётся `WORK_WIDTH=960`. Для пересчёта к исходнику используется `coordinate_space.scale_to_original`.
+- Finding создаётся с ревью `pending`. PATCH принимает `pending`, `accepted` или `rejected`. Отсутствующий `comment` и `null` очищают комментарий.
+- HTTP-ошибки операций используют `{"detail":{"code":"...","message":"..."}}`. На этапе каркаса все бизнес-ручки возвращают `501 not_implemented` при корректном входе. Невалидный запрос возвращает 422. Обе ручки health работают.
+
+Про границы сервисов и хранение данных см. [архитектуру](architecture.md).

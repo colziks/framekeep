@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
 .pytest_cache/
 .ruff_cache/
@@ -8,6 +9,7 @@ dist/
 .env
 uploads/*
 !uploads/.gitkeep
+artifacts/
 *.db
 data/raw/
 weights/

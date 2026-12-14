@@ -1,59 +1,123 @@
-"""ЧЕРНОВИК контракта из плана (разд. 12). Утверждают Ангелина и Максим до дня 2.
+"""DTO публичного API. Источник HTTP-контракта — backend/backend.yaml."""
 
-Контракты данных. Менять только через PR с одобрением tech lead и frontend lead.
-
-bbox_xywh — [x, y, w, h] в пикселях РАБОЧЕГО кадра: эталон A, приведённый к ширине WORK_WIDTH
-(по умолчанию 960). Масштаб к исходнику: coordinate_space.scale_to_original.
-"""
-from enum import Enum
+from datetime import datetime
+from enum import StrEnum
+from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+Count = Annotated[int, Field(ge=0)]
+Dimension = Annotated[int, Field(gt=0)]
+Ratio = Annotated[float, Field(ge=0, le=1)]
+Comment = Annotated[str, Field(max_length=2000)]
+BoundingBox = tuple[Count, Count, Dimension, Dimension]
 
-class ReviewStatus(str, Enum):
+
+class ModelMode(StrEnum):
+    classical = "classical"
+    detector = "detector"
+
+
+class ReviewStatus(StrEnum):
     pending = "pending"
     accepted = "accepted"
     rejected = "rejected"
 
 
-class AlignmentStatus(str, Enum):
+class AlignmentStatus(StrEnum):
     ok = "ok"
     needs_manual_alignment = "needs_manual_alignment"
 
 
+class ComparisonStatus(StrEnum):
+    queued = "queued"
+    running = "running"
+    done = "done"
+    needs_manual_alignment = "needs_manual_alignment"
+    failed = "failed"
+
+
+class ArtifactKind(StrEnum):
+    reference = "reference"
+    candidate = "candidate"
+    difference = "difference"
+
+
+class FindingType(StrEnum):
+    visual_change = "visual_change"
+    moved = "moved"
+    missing = "missing"
+    color = "color"
+    liquid_level = "liquid_level"
+
+
+class FindingSource(StrEnum):
+    ssim = "ssim"
+    absdiff = "absdiff"
+    detector = "detector"
+    color_hist = "color_hist"
+
+
+class Health(BaseModel):
+    status: Literal["ok"] = "ok"
+    model_mode: ModelMode
+
+
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    detail: ErrorDetail
+
+
+class JobFailure(ErrorDetail):
+    pass
+
+
 class CoordinateSpace(BaseModel):
-    width: int
-    height: int
-    scale_to_original: float = 1.0
+    width: Dimension
+    height: Dimension
+    scale_to_original: float = Field(gt=0)
 
 
 class Alignment(BaseModel):
-    method: str = "ORB_RANSAC"
+    method: str
     status: AlignmentStatus
-    inliers: int = 0
-    inlier_ratio: float = 0.0
-    coverage: float = 0.0
+    inliers: Count
+    inlier_ratio: Ratio
+    coverage: Ratio
+
+
+class ArtifactLinks(BaseModel):
+    reference: str
+    candidate: str
+    difference: str
 
 
 class Finding(BaseModel):
-    id: str
-    type: str = "visual_change"  # visual_change | moved | missing | color | liquid_level
-    bbox_xywh: list[int] = Field(min_length=4, max_length=4)
-    score: float
-    source: str = "ssim"  # ssim | absdiff | detector | color_hist
-    review_status: ReviewStatus = ReviewStatus.pending
-    comment: str | None = None
+    id: UUID
+    type: FindingType
+    bbox_xywh: BoundingBox
+    score: Ratio
+    source: FindingSource
+    review_status: ReviewStatus
+    comment: Comment | None
 
 
 class Comparison(BaseModel):
-    comparison_id: str
-    reference_frame_id: str
-    candidate_frame_id: str
-    algo_version: str
-    status: str  # done | needs_manual_alignment | failed
-    alignment: Alignment | None = None
-    coordinate_space: CoordinateSpace | None = None
-    findings: list[Finding] = []
+    comparison_id: UUID
+    reference_frame_id: UUID
+    candidate_frame_id: UUID
+    algo_version: str | None
+    status: ComparisonStatus
+    alignment: Alignment | None
+    coordinate_space: CoordinateSpace | None
+    findings: list[Finding]
+    artifacts: ArtifactLinks | None
+    error: JobFailure | None
 
 
 class SceneIn(BaseModel):
@@ -62,22 +126,34 @@ class SceneIn(BaseModel):
 
 
 class Scene(SceneIn):
-    id: str
+    id: UUID
 
 
 class Frame(BaseModel):
-    id: str
-    take_id: str
-    width: int
-    height: int
-    timecode_ms: int | None = None
+    id: UUID
+    take_id: UUID
+    width: Dimension
+    height: Dimension
+    timecode_ms: Count | None
 
 
 class ComparisonIn(BaseModel):
-    reference_frame_id: str
-    candidate_frame_id: str
+    reference_frame_id: UUID
+    candidate_frame_id: UUID
 
 
 class ReviewIn(BaseModel):
     status: ReviewStatus
-    comment: str | None = Field(default=None, max_length=2000)
+    comment: Comment | None = None
+
+
+class ReportSummary(BaseModel):
+    pending: Count
+    accepted: Count
+    rejected: Count
+
+
+class ComparisonReport(BaseModel):
+    generated_at: datetime
+    comparison: Comparison
+    summary: ReportSummary
