@@ -29,4 +29,6 @@ Compose поднимает PostgreSQL, ML, Backend и Vite. В текущем к
 
 `MODEL_MODE=classical` рассчитан на CPU. Опциональный режим `detector` требует дополнительных зависимостей и весов.
 
+[Выравнивание кадров A/B](docs/alignment.md) · выбор алгоритма ML, проверка на своей паре и данные RC-3D.
+
 [Архитектура](docs/architecture.md) · [API](docs/API.md) · [План задач](docs/team-plan.md) · [Правила работы](CONTRIBUTING.md)
