@@ -51,7 +51,7 @@ class JobStore:
     records: dict[UUID, JobRecord] = field(
         default_factory=dict
     )
-    pending: Queue[UUID] = field(default_factory=Queue)
+    pending: Queue[UUID | None] = field(default_factory=Queue)
     lock: LockType = field(default_factory=Lock)
 
 
@@ -302,12 +302,15 @@ def run_worker(
     store: JobStore,
     settings: Settings,
 ) -> None:
-    """Последовательно обрабатывает задания из очереди."""
+    """Последовательно обрабатывает задания до сигнала остановки."""
 
     while True:
         job_id = store.pending.get()
 
         try:
+            if job_id is None:
+                return
+
             process_job(store, settings, job_id)
         finally:
             store.pending.task_done()
