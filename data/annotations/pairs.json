@@ -1,0 +1,2940 @@
+[
+  {
+    "pair_id": "indoor-0597-b38-1-cam-c1",
+    "scene_id": "b38-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "mop",
+    "frame_a": "data/raw/indoor_scene/indoor-0597-b38-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0597-b38-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0597-before-add-mop-bedroom-cam-c1-b38-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0597-after-add-mop-bedroom-cam-c1-b38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          54,
+          309,
+          321,
+          70
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.2342657342657343,
+          0.6443926443926444,
+          0.3216783216783217,
+          0.11603211603211612
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 812,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0490-b40-1-cam-c1",
+    "scene_id": "b40-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0490-b40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0490-b40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0490-before-add-bag-bedroom-cam-c1-b40-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0490-after-add-bag-bedroom-cam-c1-b40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          293,
+          523,
+          667,
+          409
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.652723633921736,
+          0.4240422721268164,
+          0.6945527321565279,
+          0.23778071334214004
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 321,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0448-b36-2-cam-c1",
+    "scene_id": "b36-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0448-b36-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0448-b36-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0448-before-add-bottle-bedroom-cam-c1-b36-2.jpg",
+    "source_b": "organized_final/bedroom/add/images/0448-after-add-bottle-bedroom-cam-c1-b36-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          394,
+          353,
+          77,
+          83
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4506709741550696,
+          0.7286282306163022,
+          0.0782803180914513,
+          0.15308151093439348
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1287,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0583-k38-1-cam-c1",
+    "scene_id": "k38-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0583-k38-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0583-k38-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/add/images/0583-before-add-bag-kitchen-cam-c1-k38-1.jpg",
+    "source_b": "organized_final/kitchen/add/images/0583-after-add-bag-kitchen-cam-c1-k38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          577,
+          135,
+          171,
+          243
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.673076923076923,
+          0.46516446516446514,
+          0.15734265734265734,
+          0.4247604247604248
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 860,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0732-b37-2-cam-c1",
+    "scene_id": "b37-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "book",
+    "frame_a": "data/raw/indoor_scene/indoor-0732-b37-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0732-b37-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0732-before-add-book-bedroom-cam-c1-b37-2.jpg",
+    "source_b": "organized_final/bedroom/add/images/0732-after-add-book-bedroom-cam-c1-b37-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          359,
+          306,
+          98,
+          64
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.42467948717948717,
+          0.6258309591642924,
+          0.10149572649572647,
+          0.11775878442545114
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1306,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0789-b39-2-cam-c1",
+    "scene_id": "b39-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "blanket",
+    "frame_a": "data/raw/indoor_scene/indoor-0789-b39-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0789-b39-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0789-before-add-blanket-bedroom-cam-c1-b39-2.jpg",
+    "source_b": "organized_final/bedroom/add/images/0789-after-add-blanket-bedroom-cam-c1-b39-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          371,
+          434,
+          589,
+          106
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.6962209302325572,
+          0.8890063424947146,
+          0.6075581395348834,
+          0.22198731501057042
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 648,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0943-d60-2-cam-c1",
+    "scene_id": "d60-2",
+    "room_type": "dining",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "cup",
+    "frame_a": "data/raw/indoor_scene/indoor-0943-d60-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0943-d60-2-cam-c1/after.jpg",
+    "source_a": "organized_final/dining/add/images/0943-before-add-cup-dining-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/dining/add/images/0943-after-add-cup-dining-cam-c1-d60-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          393,
+          365,
+          67,
+          40
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4443558258195424,
+          0.5347255611926772,
+          0.06847133757961785,
+          0.05307855626326962
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 720,
+    "alignment_inliers": 1933,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0245-b37-1-cam-c1",
+    "scene_id": "b37-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0245-b37-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0245-b37-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0245-before-add-bag-bedroom-cam-c1-b37-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0245-after-add-bag-bedroom-cam-c1-b37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          346,
+          298,
+          131,
+          94
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4276997041420118,
+          0.6390532544378698,
+          0.13513313609467453,
+          0.17278106508875737
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 881,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1011-b36-6-cam-c1",
+    "scene_id": "b36-6",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "laptop",
+    "frame_a": "data/raw/indoor_scene/indoor-1011-b36-6-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1011-b36-6-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/1011-before-add-laptop-bedroom-cam-c1-b36-6.jpg",
+    "source_b": "organized_final/bedroom/add/images/1011-after-add-laptop-bedroom-cam-c1-b36-6.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          533,
+          155,
+          232,
+          145
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.6754473161033797,
+          0.4214711729622266,
+          0.23931411530815105,
+          0.26640159045725637
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1193,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0834-c37-1-cam-c2",
+    "scene_id": "c37-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c2",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0834-c37-1-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0834-c37-1-cam-c2/after.jpg",
+    "source_a": "organized_final/corridor/add/images/0834-before-add-bottle-corridor-cam-c2-c37-1.jpg",
+    "source_b": "organized_final/corridor/add/images/0834-after-add-bottle-corridor-cam-c2-c37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          672,
+          308,
+          20,
+          58
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.6872329059829059,
+          0.6134852801519469,
+          0.019764957264957132,
+          0.10446343779677114
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1325,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0510-b40-3-cam-c1",
+    "scene_id": "b40-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0510-b40-3-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0510-b40-3-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0510-before-add-bottle-bedroom-cam-c1-b40-3.jpg",
+    "source_b": "organized_final/bedroom/add/images/0510-after-add-bottle-bedroom-cam-c1-b40-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          316,
+          315,
+          151,
+          465
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4158782031407274,
+          0.321664464993395,
+          0.15507322828976272,
+          0.27080581241743723
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 1048,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0632-b36-4-cam-c1",
+    "scene_id": "b36-4",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "food",
+    "frame_a": "data/raw/indoor_scene/indoor-0632-b36-4-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0632-b36-4-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0632-before-add-food-bedroom-cam-c1-b36-4.jpg",
+    "source_b": "organized_final/bedroom/add/images/0632-after-add-food-bedroom-cam-c1-b36-4.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          413,
+          166,
+          60,
+          47
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.461294731610338,
+          0.3508946322067594,
+          0.06150596421471171,
+          0.08548707753479125
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1911,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0478-b36-1-cam-c1",
+    "scene_id": "b36-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "keyboard",
+    "frame_a": "data/raw/indoor_scene/indoor-0478-b36-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0478-b36-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0478-before-add-keyboard-bedroom-cam-c1-b36-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0478-after-add-keyboard-bedroom-cam-c1-b36-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          440,
+          333,
+          142,
+          57
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5323061630218688,
+          0.6699801192842942,
+          0.14761431411530823,
+          0.10337972166998007
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1291,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0428-k60-q-cam-c1",
+    "scene_id": "k60-q",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bowl",
+    "frame_a": "data/raw/indoor_scene/indoor-0428-k60-q-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0428-k60-q-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/add/images/0428-before-add-bowl-kitchen-cam-c1-k60-q.jpg",
+    "source_b": "organized_final/kitchen/add/images/0428-after-add-bowl-kitchen-cam-c1-k60-q.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          313,
+          374,
+          103,
+          62
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.37977707006369427,
+          0.5626326963906582,
+          0.10668789808917203,
+          0.0849256900212314
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 720,
+    "alignment_inliers": 1906,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0806-b36-5-cam-c1",
+    "scene_id": "b36-5",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "towel",
+    "frame_a": "data/raw/indoor_scene/indoor-0806-b36-5-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0806-b36-5-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0806-before-add-towel-bedroom-cam-c1-b36-5.jpg",
+    "source_b": "organized_final/bedroom/add/images/0806-after-add-towel-bedroom-cam-c1-b36-5.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          373,
+          283,
+          243,
+          86
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.51441351888668,
+          0.6093439363817097,
+          0.2527335984095427,
+          0.15308151093439362
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 189,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0509-b40-2-cam-c1",
+    "scene_id": "b40-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0509-b40-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0509-b40-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0509-before-add-bottle-bedroom-cam-c1-b40-2.jpg",
+    "source_b": "organized_final/bedroom/add/images/0509-after-add-bottle-bedroom-cam-c1-b40-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          433,
+          309,
+          173,
+          493
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5404067046461428,
+          0.32496697490092474,
+          0.17856917197002986,
+          0.28797886393659183
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 262,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0534-k38-1-cam-c2",
+    "scene_id": "k38-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c2",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "pot",
+    "frame_a": "data/raw/indoor_scene/indoor-0534-k38-1-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0534-k38-1-cam-c2/after.jpg",
+    "source_a": "organized_final/kitchen/delete/images/0534-before-delete-pot-kitchen-cam-c2-k38-1.jpg",
+    "source_b": "organized_final/kitchen/delete/images/0534-after-delete-pot-kitchen-cam-c2-k38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          511,
+          298,
+          140,
+          93
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6054123044013977,
+          0.6378441452980042,
+          0.14527374505996704,
+          0.16947060823440552
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 563,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0433-b36-2-cam-c1",
+    "scene_id": "b36-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "mouse",
+    "frame_a": "data/raw/indoor_scene/indoor-0433-b36-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0433-b36-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0433-before-delete-mouse-bedroom-cam-c1-b36-2.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0433-after-delete-mouse-bedroom-cam-c1-b36-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          704,
+          455,
+          146,
+          57
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.8090830019880716,
+          0.8946322067594433,
+          0.150969184890656,
+          0.10337972166998015
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 948,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0200-b38-1-cam-c2",
+    "scene_id": "b38-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c2",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "table-lamp",
+    "frame_a": "data/raw/indoor_scene/indoor-0200-b38-1-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0200-b38-1-cam-c2/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0200-before-delete-table-lamp-bedroom-cam-c2-b38-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0200-after-delete-table-lamp-bedroom-cam-c2-b38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          591,
+          204,
+          72,
+          223
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6532634032634028,
+          0.5843045843045838,
+          0.07342657342657356,
+          0.41025641025640963
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1138,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1004-b36-6-cam-c1",
+    "scene_id": "b36-6",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "plant",
+    "frame_a": "data/raw/indoor_scene/indoor-1004-b36-6-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1004-b36-6-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/1004-before-delete-plant-bedroom-cam-c1-b36-6.jpg",
+    "source_b": "organized_final/bedroom/delete/images/1004-after-delete-plant-bedroom-cam-c1-b36-6.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          697,
+          149,
+          84,
+          161
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.769942842942346,
+          0.4244532803180914,
+          0.08610834990059643,
+          0.2962226640159046
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1209,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0990-d60-2-cam-c1",
+    "scene_id": "d60-2",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "laptop",
+    "frame_a": "data/raw/indoor_scene/indoor-0990-d60-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0990-d60-2-cam-c1/after.jpg",
+    "source_a": "organized_final/drawing/delete/images/0990-before-delete-laptop-drawing-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/drawing/delete/images/0990-after-delete-laptop-drawing-cam-c1-d60-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          310,
+          412,
+          161,
+          151
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.4068471337579618,
+          0.6772823779193206,
+          0.16719745222929944,
+          0.2080679405520169
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 720,
+    "alignment_inliers": 1894,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0844-c37-1-cam-c2",
+    "scene_id": "c37-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c2",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "stool",
+    "frame_a": "data/raw/indoor_scene/indoor-0844-c37-1-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0844-c37-1-cam-c2/after.jpg",
+    "source_a": "organized_final/corridor/delete/images/0844-before-delete-stool-corridor-cam-c2-c37-1.jpg",
+    "source_b": "organized_final/corridor/delete/images/0844-after-delete-stool-corridor-cam-c2-c37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          210,
+          413,
+          103,
+          85
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.27243589743589747,
+          0.8442545109211775,
+          0.10683760683760685,
+          0.15574548907882246
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 2141,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0512-b40-1-cam-c1",
+    "scene_id": "b40-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0512-b40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0512-b40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0512-before-delete-bottle-bedroom-cam-c1-b40-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0512-after-delete-bottle-bedroom-cam-c1-b40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          333,
+          277,
+          168,
+          504
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.434674958084941,
+          0.30977542932628793,
+          0.17386998323397634,
+          0.29458388375165123
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 1033,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0280-b37-1-cam-c1",
+    "scene_id": "b37-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0280-b37-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0280-b37-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0280-before-delete-bag-bedroom-cam-c1-b37-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0280-after-delete-bag-bedroom-cam-c1-b37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          670,
+          227,
+          93,
+          112
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.7459935897435898,
+          0.523741690408357,
+          0.09561965811965806,
+          0.20607787274453934
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1386,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0495-b39-2-cam-c1",
+    "scene_id": "b39-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0495-b39-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0495-b39-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0495-before-delete-bottle-bedroom-cam-c1-b39-2.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0495-after-delete-bottle-bedroom-cam-c1-b39-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          230,
+          172,
+          28,
+          58
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.2545473328324569,
+          0.37177560731279746,
+          0.028174305033809192,
+          0.10618582519408974
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 412,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0469-b36-1-cam-c1",
+    "scene_id": "b36-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0469-b36-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0469-b36-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0469-before-delete-bottle-bedroom-cam-c1-b36-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0469-after-delete-bottle-bedroom-cam-c1-b36-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          448,
+          296,
+          84,
+          101
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5104995029821073,
+          0.6411530815109344,
+          0.08610834990059643,
+          0.18489065606361835
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1545,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0759-b37-2-cam-c1",
+    "scene_id": "b37-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "phone",
+    "frame_a": "data/raw/indoor_scene/indoor-0759-b37-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0759-b37-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0759-before-delete-phone-bedroom-cam-c1-b37-2.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0759-after-delete-phone-bedroom-cam-c1-b37-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          396,
+          340,
+          58,
+          32
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.4425747863247863,
+          0.6590693257359925,
+          0.05929487179487183,
+          0.058879392212725604
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1704,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0272-c36-1-cam-c1",
+    "scene_id": "c36-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "chair",
+    "frame_a": "data/raw/indoor_scene/indoor-0272-c36-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0272-c36-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/delete/images/0272-before-delete-chair-corridor-cam-c1-c36-1.jpg",
+    "source_b": "organized_final/corridor/delete/images/0272-after-delete-chair-corridor-cam-c1-c36-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          402,
+          263,
+          195,
+          270
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5205641153081512,
+          0.7365805168986083,
+          0.20241053677932397,
+          0.49900596421471166
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 868,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0420-b60-1-cam-c1",
+    "scene_id": "b60-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "photo",
+    "frame_a": "data/raw/indoor_scene/indoor-0420-b60-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0420-b60-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0420-before-delete-photo-bedroom-cam-c1-b60-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0420-after-delete-photo-bedroom-cam-c1-b60-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          456,
+          26,
+          72,
+          67
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5126271802325582,
+          0.11046511627906977,
+          0.07358284883720927,
+          0.12209302325581398
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1930,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0809-b36-5-cam-c1",
+    "scene_id": "b36-5",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "electric-iron",
+    "frame_a": "data/raw/indoor_scene/indoor-0809-b36-5-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0809-b36-5-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0809-before-delete-electric-iron-bedroom-cam-c1-b36-5.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0809-after-delete-electric-iron-bedroom-cam-c1-b36-5.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          502,
+          288,
+          136,
+          71
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5938121272365805,
+          0.599403578528827,
+          0.14090457256461236,
+          0.1292246520874752
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1274,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0637-b36-4-cam-c1",
+    "scene_id": "b36-4",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "table-lamp",
+    "frame_a": "data/raw/indoor_scene/indoor-0637-b36-4-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0637-b36-4-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0637-before-delete-table-lamp-bedroom-cam-c1-b36-4.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0637-after-delete-table-lamp-bedroom-cam-c1-b36-4.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          538,
+          280,
+          50,
+          137
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5865432405566601,
+          0.6451292246520874,
+          0.05032306163021864,
+          0.2524850894632207
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1669,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0513-b40-cam-c1",
+    "scene_id": "b40",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0513-b40-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0513-b40-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0513-before-delete-bottle-bedroom-cam-c1-b40.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0513-after-delete-bottle-bedroom-cam-c1-b40.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          446,
+          286,
+          166,
+          510
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.550979879302263,
+          0.31704095112285335,
+          0.17152038886594967,
+          0.2985468956406869
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 247,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0306-b37-1-cam-c1",
+    "scene_id": "b37-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "fan",
+    "frame_a": "data/raw/indoor_scene/indoor-0306-b37-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0306-b37-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0306-before-move-fan-bedroom-cam-c1-b37-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0306-after-move-fan-bedroom-cam-c1-b37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          329,
+          193,
+          130,
+          178
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.41025641025641024,
+          0.5223171889838557,
+          0.1346153846153846,
+          0.32858499525166196
+        ]
+      },
+      {
+        "bbox_xywh": [
+          658,
+          175,
+          105,
+          169
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.7401175213675214,
+          0.47958214624881296,
+          0.1084401709401709,
+          0.3114909781576449
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1077,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0118-b38-1-cam-c1",
+    "scene_id": "b38-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "table",
+    "frame_a": "data/raw/indoor_scene/indoor-0118-b38-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0118-b38-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0118-before-move-table-bedroom-cam-c1-b38-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0118-after-move-table-bedroom-cam-c1-b38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          415,
+          78,
+          441,
+          384
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6622983870967737,
+          0.49979838248222064,
+          0.45816532258064435,
+          0.7092741843192804
+        ]
+      },
+      {
+        "bbox_xywh": [
+          0,
+          7,
+          352,
+          355
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.18315272177419353,
+          0.3467741935483871,
+          0.36630544354838707,
+          0.6250000000000001
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 198,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0502-b40-3-cam-c1",
+    "scene_id": "b40-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0502-b40-3-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0502-b40-3-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0502-before-move-bag-bedroom-cam-c1-b40-3.jpg",
+    "source_b": "organized_final/bedroom/move/images/0502-after-move-bag-bedroom-cam-c1-b40-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          252,
+          775,
+          477,
+          619
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.511036775045809,
+          0.6354029062087185,
+          0.4957644116536354,
+          0.36195508586525754
+        ]
+      },
+      {
+        "bbox_xywh": [
+          209,
+          515,
+          366,
+          109
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4076546228526338,
+          0.332892998678996,
+          0.3829838819883534,
+          0.06340819022457066
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 1245,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0710-c37-1-cam-c1",
+    "scene_id": "c37-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "jug",
+    "frame_a": "data/raw/indoor_scene/indoor-0710-c37-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0710-c37-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/move/images/0710-before-move-jug-corridor-cam-c1-c37-1.jpg",
+    "source_b": "organized_final/corridor/move/images/0710-after-move-jug-corridor-cam-c1-c37-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          178,
+          242,
+          93,
+          79
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.23397435897435898,
+          0.5213675213675214,
+          0.09615384615384613,
+          0.14434947768281098
+        ]
+      },
+      {
+        "bbox_xywh": [
+          532,
+          366,
+          68,
+          74
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5894764957264957,
+          0.7459639126305794,
+          0.06997863247863251,
+          0.1339031339031338
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1398,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0516-b40-1-cam-c1",
+    "scene_id": "b40-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0516-b40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0516-b40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0516-before-move-bottle-bedroom-cam-c1-b40-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0516-after-move-bottle-bedroom-cam-c1-b40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          331,
+          570,
+          85,
+          242
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.3888578679084202,
+          0.404887714663144,
+          0.08693499161698824,
+          0.1413474240422721
+        ]
+      },
+      {
+        "bbox_xywh": [
+          290,
+          751,
+          134,
+          401
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.37241070733223325,
+          0.5561426684280053,
+          0.13862606771357577,
+          0.23513870541611623
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 966,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1066-b36-6-cam-c1",
+    "scene_id": "b36-6",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "pen-stand",
+    "frame_a": "data/raw/indoor_scene/indoor-1066-b36-6-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1066-b36-6-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/1066-before-move-pen-stand-bedroom-cam-c1-b36-6.jpg",
+    "source_b": "organized_final/bedroom/move/images/1066-after-move-pen-stand-bedroom-cam-c1-b36-6.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          439,
+          227,
+          57,
+          71
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.487015407554672,
+          0.4860834990059642,
+          0.059269383697813115,
+          0.12922465208747524
+        ]
+      },
+      {
+        "bbox_xywh": [
+          270,
+          184,
+          65,
+          50
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.31535785288270385,
+          0.3866799204771372,
+          0.06709741550695827,
+          0.08946322067594437
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1183,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0205-k38-1-cam-c1",
+    "scene_id": "k38-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "jug",
+    "frame_a": "data/raw/indoor_scene/indoor-0205-k38-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0205-k38-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/move/images/0205-before-move-jug-kitchen-cam-c1-k38-1.jpg",
+    "source_b": "organized_final/kitchen/move/images/0205-after-move-jug-kitchen-cam-c1-k38-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          106,
+          299,
+          104,
+          136
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.16433566433566432,
+          0.6796166796166796,
+          0.10722610722610723,
+          0.24864024864024856
+        ]
+      },
+      {
+        "bbox_xywh": [
+          484,
+          337,
+          136,
+          164
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.576923076923077,
+          0.7614607614607612,
+          0.1398601398601399,
+          0.30044030044030007
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 320,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0460-b36-2-cam-c1",
+    "scene_id": "b36-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0460-b36-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0460-b36-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0460-before-move-bottle-bedroom-cam-c1-b36-2.jpg",
+    "source_b": "organized_final/bedroom/move/images/0460-after-move-bottle-bedroom-cam-c1-b36-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          314,
+          213,
+          80,
+          189
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.3690357852882704,
+          0.5695825049701789,
+          0.0827534791252485,
+          0.3479125248508946
+        ]
+      },
+      {
+        "bbox_xywh": [
+          234,
+          344,
+          224,
+          62
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.3600894632206759,
+          0.694831013916501,
+          0.23260437375745524,
+          0.11332007952286276
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1686,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0275-c36-1-cam-c1",
+    "scene_id": "c36-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bucket",
+    "frame_a": "data/raw/indoor_scene/indoor-0275-c36-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0275-c36-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/move/images/0275-before-move-bucket-corridor-cam-c1-c36-1.jpg",
+    "source_b": "organized_final/corridor/move/images/0275-after-move-bucket-corridor-cam-c1-c36-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          374,
+          375,
+          189,
+          162
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.4881336978131213,
+          0.84493041749503,
+          0.19570079522862827,
+          0.2982107355864811
+        ]
+      },
+      {
+        "bbox_xywh": [
+          497,
+          364,
+          217,
+          174
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5686505964214712,
+          0.8121272365805163,
+          0.1845178926441352,
+          0.2882703777335975
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 75,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0854-b39-2-cam-c2",
+    "scene_id": "b39-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c2",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bowl",
+    "frame_a": "data/raw/indoor_scene/indoor-0854-b39-2-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0854-b39-2-cam-c2/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0854-before-move-bowl-bedroom-cam-c2-b39-2.jpg",
+    "source_b": "organized_final/bedroom/move/images/0854-after-move-bowl-bedroom-cam-c2-b39-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          197,
+          273,
+          64,
+          24
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.23843816067653278,
+          0.5285412262156448,
+          0.06540697674418607,
+          0.0422832980972516
+        ]
+      },
+      {
+        "bbox_xywh": [
+          324,
+          243,
+          51,
+          21
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.3644952431289641,
+          0.47674418604651164,
+          0.0511363636363636,
+          0.03594080338266387
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1409,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0751-b37-2-cam-c1",
+    "scene_id": "b37-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bottle",
+    "frame_a": "data/raw/indoor_scene/indoor-0751-b37-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0751-b37-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0751-before-move-bottle-bedroom-cam-c1-b37-2.jpg",
+    "source_b": "organized_final/bedroom/move/images/0751-after-move-bottle-bedroom-cam-c1-b37-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          683,
+          203,
+          42,
+          121
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.733173076923077,
+          0.4876543209876543,
+          0.04326923076923066,
+          0.2212725546058879
+        ]
+      },
+      {
+        "bbox_xywh": [
+          815,
+          310,
+          35,
+          115
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.8667200854700855,
+          0.6804368471035138,
+          0.035790598290598157,
+          0.21177587844254517
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1276,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0308-b60-1-cam-c1",
+    "scene_id": "b60-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0308-b60-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0308-b60-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0308-before-move-bag-bedroom-cam-c1-b60-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0308-after-move-bag-bedroom-cam-c1-b60-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          541,
+          293,
+          152,
+          134
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6426235465116279,
+          0.6671511627906976,
+          0.1569767441860465,
+          0.2470930232558139
+        ]
+      },
+      {
+        "bbox_xywh": [
+          241,
+          345,
+          165,
+          84
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.336845930232558,
+          0.7165697674418601,
+          0.1700581395348835,
+          0.1540697674418604
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1425,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0958-d60-2-cam-c1",
+    "scene_id": "d60-2",
+    "room_type": "dining",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bowl",
+    "frame_a": "data/raw/indoor_scene/indoor-0958-d60-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0958-d60-2-cam-c1/after.jpg",
+    "source_a": "organized_final/dining/move/images/0958-before-move-bowl-dining-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/dining/move/images/0958-after-move-bowl-dining-cam-c1-d60-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          409,
+          352,
+          65,
+          47
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.460140306122449,
+          0.5216836734693877,
+          0.0669642857142857,
+          0.06377551020408162
+        ]
+      },
+      {
+        "bbox_xywh": [
+          266,
+          356,
+          65,
+          47
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.310905612244898,
+          0.5267857142857143,
+          0.0669642857142857,
+          0.06377551020408162
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 720,
+    "alignment_inliers": 1707,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0500-b40-2-cam-c1",
+    "scene_id": "b40-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0500-b40-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0500-b40-2-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0500-before-move-bag-bedroom-cam-c1-b40-2.jpg",
+    "source_b": "organized_final/bedroom/move/images/0500-after-move-bag-bedroom-cam-c1-b40-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          87,
+          832,
+          462,
+          485
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.3312928058917659,
+          0.6294583883751652,
+          0.47931725107744844,
+          0.28401585204755614
+        ]
+      },
+      {
+        "bbox_xywh": [
+          100,
+          455,
+          400,
+          151
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.31367084813156554,
+          0.31175693527080584,
+          0.4111790144046739,
+          0.08718626155878467
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 1707,
+    "alignment_inliers": 713,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0977-d60-2-cam-c1",
+    "scene_id": "d60-2",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "book",
+    "frame_a": "data/raw/indoor_scene/indoor-0977-d60-2-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0977-d60-2-cam-c1/after.jpg",
+    "source_a": "organized_final/drawing/move/images/0977-before-move-book-drawing-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/drawing/move/images/0977-after-move-book-drawing-cam-c1-d60-2.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          498,
+          502,
+          122,
+          75
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5820063694267518,
+          0.7494692144373672,
+          0.12579617834394904,
+          0.10191082802547781
+        ]
+      },
+      {
+        "bbox_xywh": [
+          377,
+          463,
+          116,
+          59
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.45302547770700635,
+          0.6836518046709129,
+          0.11942675159235677,
+          0.08067940552016985
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 720,
+    "alignment_inliers": 1766,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0408-b60-1-cam-c1",
+    "scene_id": "b60-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "clock",
+    "frame_a": "data/raw/indoor_scene/indoor-0408-b60-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0408-b60-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0408-before-move-clock-bedroom-cam-c1-b60-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0408-after-move-clock-bedroom-cam-c1-b60-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          279,
+          238,
+          35,
+          36
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.309047965116279,
+          0.47383720930232565,
+          0.03597383720930228,
+          0.06395348837209305
+        ]
+      },
+      {
+        "bbox_xywh": [
+          343,
+          243,
+          36,
+          35
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.37609011627906974,
+          0.4825581395348838,
+          0.03597383720930228,
+          0.06395348837209305
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1997,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0405-b49-1-cam-c1",
+    "scene_id": "b49-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0405-b49-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0405-b49-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0405-before-add-bag-bedroom-cam-c1-b49-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0405-after-add-bag-bedroom-cam-c1-b49-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          629,
+          216,
+          60,
+          186
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.691585535465925,
+          0.5618915159944368,
+          0.05632823365785811,
+          0.34214186369958277
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 997,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0917-dr39-1-cam-c1",
+    "scene_id": "dr39-1",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "knife",
+    "frame_a": "data/raw/indoor_scene/indoor-0917-dr39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0917-dr39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/drawing/add/images/0917-before-add-knife-drawing-cam-c1-dr39-1.jpg",
+    "source_b": "organized_final/drawing/add/images/0917-after-add-knife-drawing-cam-c1-dr39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          294,
+          396,
+          82,
+          60
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.35175000000000006,
+          0.7693333333333326,
+          0.08249999999999978,
+          0.10399999999999981
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1311,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0616-b36-3-cam-c1",
+    "scene_id": "b36-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "electric-iron",
+    "frame_a": "data/raw/indoor_scene/indoor-0616-b36-3-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0616-b36-3-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0616-before-add-electric-iron-bedroom-cam-c1-b36-3.jpg",
+    "source_b": "organized_final/bedroom/add/images/0616-after-add-electric-iron-bedroom-cam-c1-b36-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          419,
+          269,
+          132,
+          190
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5043489065606361,
+          0.6739562624254473,
+          0.1364314115308151,
+          0.3499005964214711
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 532,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1075-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "basket",
+    "frame_a": "data/raw/indoor_scene/indoor-1075-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1075-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/add/images/1075-before-add-basket-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/add/images/1075-after-add-basket-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          229,
+          213,
+          125,
+          136
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.3039377607788596,
+          0.521557719054242,
+          0.12908553546592494,
+          0.2503477051460362
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 498,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0780-k39-1-cam-c1",
+    "scene_id": "k39-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "blender",
+    "frame_a": "data/raw/indoor_scene/indoor-0780-k39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0780-k39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/add/images/0780-before-add-blender-kitchen-cam-c1-k39-1.jpg",
+    "source_b": "organized_final/kitchen/add/images/0780-after-add-blender-kitchen-cam-c1-k39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          596,
+          393,
+          125,
+          101
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.6956923890063426,
+          0.8076109936575052,
+          0.12367864693446087,
+          0.18604651162790703
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1003,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1018-k39-1-cam-c1",
+    "scene_id": "k39-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "cooker",
+    "frame_a": "data/raw/indoor_scene/indoor-1018-k39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1018-k39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/add/images/1018-before-add-cooker-kitchen-cam-c1-k39-1.jpg",
+    "source_b": "organized_final/kitchen/add/images/1018-after-add-cooker-kitchen-cam-c1-k39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          537,
+          0,
+          199,
+          100
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.6705000000000001,
+          0.09733333333333333,
+          0.20700000000000002,
+          0.19466666666666665
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1320,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1090-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "add",
+    "object": "chair",
+    "frame_a": "data/raw/indoor_scene/indoor-1090-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1090-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/add/images/1090-before-add-chair-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/add/images/1090-after-add-chair-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          234,
+          101,
+          338,
+          438
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.41972357440890123,
+          0.5938803894297635,
+          0.35126912378303193,
+          0.8122392211404729
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 863,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0406-b49-1-cam-c1",
+    "scene_id": "b49-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0406-b49-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0406-b49-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0406-before-delete-bag-bedroom-cam-c1-b49-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0406-after-delete-bag-bedroom-cam-c1-b49-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          624,
+          208,
+          74,
+          183
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6888473574408901,
+          0.5549374130737135,
+          0.07588664812239215,
+          0.3365785813630041
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1402,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0921-dr39-1-cam-c1",
+    "scene_id": "dr39-1",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0921-dr39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0921-dr39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/drawing/delete/images/0921-before-delete-bag-drawing-cam-c1-dr39-1.jpg",
+    "source_b": "organized_final/drawing/delete/images/0921-after-delete-bag-drawing-cam-c1-dr39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          315,
+          326,
+          87,
+          92
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.3735,
+          0.6893333333333334,
+          0.09,
+          0.16799999999999998
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1157,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0617-b36-3-cam-c2",
+    "scene_id": "b36-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c2",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "table-lamp",
+    "frame_a": "data/raw/indoor_scene/indoor-0617-b36-3-cam-c2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0617-b36-3-cam-c2/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0617-before-delete-table-lamp-bedroom-cam-c2-b36-3.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0617-after-delete-table-lamp-bedroom-cam-c2-b36-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          229,
+          184,
+          59,
+          125
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.2695079522862822,
+          0.45626242544731627,
+          0.060387673956262586,
+          0.22862823061630203
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1412,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1088-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "chair",
+    "frame_a": "data/raw/indoor_scene/indoor-1088-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1088-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/delete/images/1088-before-delete-chair-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/delete/images/1088-after-delete-chair-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          685,
+          65,
+          259,
+          388
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.8484440194714881,
+          0.47983310152990266,
+          0.2683414464534074,
+          0.717663421418637
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1062,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1022-k39-1-cam-c1",
+    "scene_id": "k39-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "bowl",
+    "frame_a": "data/raw/indoor_scene/indoor-1022-k39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1022-k39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/delete/images/1022-before-delete-bowl-kitchen-cam-c1-k39-1.jpg",
+    "source_b": "organized_final/kitchen/delete/images/1022-after-delete-bowl-kitchen-cam-c1-k39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          396,
+          96,
+          85,
+          44
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.45675,
+          0.21866666666666668,
+          0.08850000000000001,
+          0.08
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 921,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1097-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "floor-mat",
+    "frame_a": "data/raw/indoor_scene/indoor-1097-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1097-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/delete/images/1097-before-delete-floor-mat-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/delete/images/1097-after-delete-floor-mat-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          362,
+          379,
+          177,
+          84
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.46940194714881783,
+          0.7795549374130738,
+          0.18306675938803893,
+          0.15438108484005567
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 889,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0622-b36-3-cam-c1",
+    "scene_id": "b36-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "delete",
+    "object": "moneybag",
+    "frame_a": "data/raw/indoor_scene/indoor-0622-b36-3-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0622-b36-3-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0622-before-delete-moneybag-bedroom-cam-c1-b36-3.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0622-after-delete-moneybag-bedroom-cam-c1-b36-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          401,
+          412,
+          190,
+          75
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.5166500994035785,
+          0.8320079522862822,
+          0.19681908548707747,
+          0.1371769383697813
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1502,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0919-dr39-1-cam-c1",
+    "scene_id": "dr39-1",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "knife",
+    "frame_a": "data/raw/indoor_scene/indoor-0919-dr39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0919-dr39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/drawing/move/images/0919-before-move-knife-drawing-cam-c1-dr39-1.jpg",
+    "source_b": "organized_final/drawing/move/images/0919-after-move-knife-drawing-cam-c1-dr39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          295,
+          388,
+          84,
+          52
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.3510000000000001,
+          0.7666666666666667,
+          0.08699999999999976,
+          0.09333333333333334
+        ]
+      },
+      {
+        "bbox_xywh": [
+          454,
+          386,
+          77,
+          43
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.513,
+          0.7626666666666666,
+          0.07799999999999997,
+          0.07466666666666669
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1284,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0319-b49-1-cam-c1",
+    "scene_id": "b49-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "book",
+    "frame_a": "data/raw/indoor_scene/indoor-0319-b49-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0319-b49-1-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0319-before-move-book-bedroom-cam-c1-b49-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0319-after-move-book-bedroom-cam-c1-b49-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          369,
+          236,
+          109,
+          57
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.44113869863013705,
+          0.4897260273972603,
+          0.11172945205479451,
+          0.10273972602739732
+        ]
+      },
+      {
+        "bbox_xywh": [
+          377,
+          343,
+          81,
+          58
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.4347174657534246,
+          0.6894977168949772,
+          0.0834760273972602,
+          0.10502283105022833
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1686,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1020-k39-1-cam-c1",
+    "scene_id": "k39-1",
+    "room_type": "kitchen",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "cooker",
+    "frame_a": "data/raw/indoor_scene/indoor-1020-k39-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1020-k39-1-cam-c1/after.jpg",
+    "source_a": "organized_final/kitchen/move/images/1020-before-move-cooker-kitchen-cam-c1-k39-1.jpg",
+    "source_b": "organized_final/kitchen/move/images/1020-after-move-cooker-kitchen-cam-c1-k39-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          548,
+          5,
+          194,
+          99
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.672,
+          0.10133333333333333,
+          0.20100000000000015,
+          0.18133333333333332
+        ]
+      },
+      {
+        "bbox_xywh": [
+          452,
+          419,
+          180,
+          108
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5640000000000001,
+          0.8720000000000002,
+          0.18900000000000014,
+          0.19733333333333333
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1004,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1085-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "footwear",
+    "frame_a": "data/raw/indoor_scene/indoor-1085-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1085-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/move/images/1085-before-move-footwear-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/move/images/1085-after-move-footwear-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          590,
+          413,
+          155,
+          87
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.6951060500695411,
+          0.8456189151599444,
+          0.16037899860917945,
+          0.1585535465924896
+        ]
+      },
+      {
+        "bbox_xywh": [
+          500,
+          286,
+          66,
+          52
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.5535031293463143,
+          0.5778859527121001,
+          0.06806328233657866,
+          0.09318497913769122
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 1042,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-0432-b36-3-cam-c1",
+    "scene_id": "b36-3",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "bag",
+    "frame_a": "data/raw/indoor_scene/indoor-0432-b36-3-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-0432-b36-3-cam-c1/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0432-before-move-bag-bedroom-cam-c1-b36-3.jpg",
+    "source_b": "organized_final/bedroom/move/images/0432-after-move-bag-bedroom-cam-c1-b36-3.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          176,
+          138,
+          222,
+          222
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.29858349900596404,
+          0.4612326043737573,
+          0.23036779324055662,
+          0.4095427435387679
+        ]
+      },
+      {
+        "bbox_xywh": [
+          68,
+          340,
+          231,
+          200
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.21191600397614316,
+          0.8081510934393639,
+          0.22924950298210736,
+          0.3836978131212724
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 507,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-1080-c40-1-cam-c1",
+    "scene_id": "c40-1",
+    "room_type": "corridor",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": true,
+    "change_type": "move",
+    "object": "basket",
+    "frame_a": "data/raw/indoor_scene/indoor-1080-c40-1-cam-c1/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-1080-c40-1-cam-c1/after.jpg",
+    "source_a": "organized_final/corridor/move/images/1080-before-move-basket-corridor-cam-c1-c40-1.jpg",
+    "source_b": "organized_final/corridor/move/images/1080-after-move-basket-corridor-cam-c1-c40-1.jpg",
+    "regions": [
+      {
+        "bbox_xywh": [
+          455,
+          229,
+          140,
+          164
+        ],
+        "source_phase": "before",
+        "source_yolo_xywh": [
+          0.546462100139082,
+          0.5757997218358831,
+          0.1447322670375521,
+          0.3031988873435326
+        ]
+      },
+      {
+        "bbox_xywh": [
+          226,
+          216,
+          134,
+          137
+        ],
+        "source_phase": "after",
+        "source_yolo_xywh": [
+          0.30472009735744093,
+          0.527816411682893,
+          0.1384735744089013,
+          0.2517385257301809
+        ]
+      }
+    ],
+    "work_width": 960,
+    "work_height": 540,
+    "alignment_inliers": 414,
+    "annotation_status": "provisional_yolo_projected"
+  },
+  {
+    "pair_id": "indoor-neg-9b295254ce54",
+    "scene_id": "b37-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-9b295254ce54/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-9b295254ce54/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0328-after-delete-pillow-bedroom-cam-c1-b37-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0329-before-move-pillow-bedroom-cam-c1-b37-1.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 0.9674768447875977
+  },
+  {
+    "pair_id": "indoor-neg-d4f01c49f820",
+    "scene_id": "b60-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-d4f01c49f820/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-d4f01c49f820/after.jpg",
+    "source_a": "organized_final/bedroom/move/images/0409-after-move-clock-bedroom-cam-c1-b60-1.jpg",
+    "source_b": "organized_final/bedroom/move/images/0411-before-move-bottle-bedroom-cam-c1-b60-1.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 1.0504629611968994
+  },
+  {
+    "pair_id": "indoor-neg-68e7439b92d2",
+    "scene_id": "b37-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-68e7439b92d2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-68e7439b92d2/after.jpg",
+    "source_a": "organized_final/bedroom/delete/images/0753-after-delete-bottle-bedroom-cam-c1-b37-2.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0755-after-delete-bottle-bedroom-cam-c1-b37-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 1.2975926399230957
+  },
+  {
+    "pair_id": "indoor-neg-c9eda99582f0",
+    "scene_id": "d60-1",
+    "room_type": "dining",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-c9eda99582f0/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-c9eda99582f0/after.jpg",
+    "source_a": "organized_final/dining/delete/images/0289-before-delete-jug-dining-cam-c1-d60-1.jpg",
+    "source_b": "organized_final/dining/move/images/0296-after-move-chair-dining-cam-c1-d60-1.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 1.5223379135131836
+  },
+  {
+    "pair_id": "indoor-neg-b288795a894d",
+    "scene_id": "d60-2",
+    "room_type": "dining",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-b288795a894d/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-b288795a894d/after.jpg",
+    "source_a": "organized_final/dining/delete/images/0954-before-delete-spoon-dining-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/dining/move/images/0955-after-move-bowl-dining-cam-c1-d60-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 720,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 1.7668286561965942
+  },
+  {
+    "pair_id": "indoor-neg-d0ba8023c26c",
+    "scene_id": "d60-2",
+    "room_type": "dining",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-d0ba8023c26c/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-d0ba8023c26c/after.jpg",
+    "source_a": "organized_final/dining/move/images/0956-after-move-bowl-dining-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/dining/move/images/0957-after-move-spoon-dining-cam-c1-d60-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 720,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 1.7668286561965942
+  },
+  {
+    "pair_id": "indoor-neg-6d13e1a22040",
+    "scene_id": "d60-2",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-6d13e1a22040/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-6d13e1a22040/after.jpg",
+    "source_a": "organized_final/drawing/delete/images/0995-after-delete-bottle-drawing-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/drawing/add/images/0997-before-add-bottle-drawing-cam-c1-d60-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 720,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 2.0696990489959717
+  },
+  {
+    "pair_id": "indoor-neg-fcaf125042ac",
+    "scene_id": "d60-2",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-fcaf125042ac/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-fcaf125042ac/after.jpg",
+    "source_a": "organized_final/drawing/add/images/0978-before-add-book-drawing-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/drawing/add/images/0983-before-add-notebook-drawing-cam-c1-d60-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 720,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 2.382962942123413
+  },
+  {
+    "pair_id": "indoor-neg-c69319de0d43",
+    "scene_id": "b49-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "test",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-c69319de0d43/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-c69319de0d43/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0399-before-add-book-bedroom-cam-c1-b49-1.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0400-after-delete-book-bedroom-cam-c1-b49-1.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 2.8177778720855713
+  },
+  {
+    "pair_id": "indoor-neg-25eea9c6c407",
+    "scene_id": "b36-1",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-25eea9c6c407/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-25eea9c6c407/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0481-before-add-mouse-bedroom-cam-c1-b36-1.jpg",
+    "source_b": "organized_final/bedroom/add/images/0482-before-add-bottle-bedroom-cam-c1-b36-1.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 4.397430419921875
+  },
+  {
+    "pair_id": "indoor-neg-36e65048fb6c",
+    "scene_id": "d60-2",
+    "room_type": "drawing",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-36e65048fb6c/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-36e65048fb6c/after.jpg",
+    "source_a": "organized_final/drawing/add/images/0795-before-add-remote-drawing-cam-c1-d60-2.jpg",
+    "source_b": "organized_final/drawing/delete/images/0797-after-delete-remote-drawing-cam-c1-d60-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 720,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 4.628356456756592
+  },
+  {
+    "pair_id": "indoor-neg-9e0e915042f2",
+    "scene_id": "b37-2",
+    "room_type": "bedroom",
+    "camera_id": "cam-c1",
+    "split": "dev",
+    "is_positive": false,
+    "change_type": "none",
+    "object": null,
+    "frame_a": "data/raw/indoor_scene/indoor-neg-9e0e915042f2/before.jpg",
+    "frame_b": "data/raw/indoor_scene/indoor-neg-9e0e915042f2/after.jpg",
+    "source_a": "organized_final/bedroom/add/images/0729-before-add-book-bedroom-cam-c1-b37-2.jpg",
+    "source_b": "organized_final/bedroom/delete/images/0737-after-delete-book-bedroom-cam-c1-b37-2.jpg",
+    "regions": [],
+    "work_width": 960,
+    "work_height": 540,
+    "annotation_status": "candidate_negative_thumbnail_review",
+    "thumbnail_mae": 5.14789342880249
+  }
+]
