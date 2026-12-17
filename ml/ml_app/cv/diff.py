@@ -1,7 +1,7 @@
 """Карта различий и выделение регионов."""
 import cv2
-from skimage.metrics import structural_similarity
 import numpy as np
+from skimage.metrics import structural_similarity
 
 from ..schemas import RawFinding
 from .types import DifferenceMap, Image
