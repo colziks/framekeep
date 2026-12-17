@@ -3,10 +3,19 @@
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 from pydantic import TypeAdapter
 
 from .schemas import ModelMode
+
+
+def alignment_backend() -> Literal["classical", "depth"]:
+    """Настройка процесса ML, независимая от режима детектора изменений."""
+    value = os.getenv("ALIGNMENT_BACKEND", "classical")
+    if value not in ("classical", "depth"):
+        raise ValueError("ALIGNMENT_BACKEND должен быть classical или depth")
+    return value
 
 
 @dataclass(frozen=True)

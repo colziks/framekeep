@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framekeep · Выравнивание</title>
+<style>
+*{box-sizing:border-box}body{background:#10161c;color:#eef3f6;margin:auto;padding:24px;max-width:1180px;font:16px/1.5 system-ui}
+header,section,.pair{display:flex;gap:16px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1px;margin:8px 0 18px}
+a,b{color:#77e3c5}small,p,summary,figcaption{color:#acbecb}header{letter-spacing:2px;font-size:13px}
+select,button,table,article{color:inherit;background:#1c2631;border:1px solid #34414f;border-radius:10px}
+button,select{font:inherit;padding:10px;cursor:pointer}select{width:100%}
+button:hover,button.on{background:#77e3c5;color:#10161c}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+article{padding:14px;margin:18px 0}figure{margin:0;flex:1;min-width:0}img{width:100%;display:block;border-radius:6px}
+figcaption{margin:6px 0}#stage{position:relative}#top{position:absolute;inset:0}
+input{width:100%;accent-color:#77e3c5}table{width:100%;border-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:10px;border-bottom:1px solid #34414f;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+th{font-weight:500;color:#acbecb}tr.active{color:#77e3c5;background:#20383b}
+summary{cursor:pointer}a{letter-spacing:0}div.scroll{overflow:auto}
+@media(max-width:700px){body{padding:12px}section,.pair{flex-direction:column;align-items:stretch}td,th{padding:6px}}
+</style>
+<header><b>FRAMEKEEP / CV</b><a href="metrics.csv" download>Скачать CSV ↓</a></header>
+<h1>Выравнивание кадров</h1>
+<section><label>Синтетическая пара <select id="scene"></select></label><small id="seed"></small></section>
+<nav></nav>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Ошибка, px ↓</th><th>Инлаеры / пары</th><th>Покрытие</th><th>Время, мс</th></tr></thead><tbody></tbody></table></div>
+<article id="result">
+<section><b>Совмещение</b><label><input type="checkbox" style="width:auto" id="raw"> Показать B до коррекции</label></section>
+<div id="stage"><img id="base" alt="A"><img id="top" alt="B"></div>
+<input id="blend" aria-label="Непрозрачность B" type="range" value="50" min="0" max="100">
+<section><small>Эталон A</small><b id="value"></b><small>Кадр B</small></section>
+<div class="pair"><figure><figcaption>Общая область · белая</figcaption><img id="mask" alt="Маска"></figure>
+<figure><figcaption>Абсолютная разница ×3 внутри маски</figcaption><img id="delta" alt="Разница"></figure></div>
+</article>
+<p id="failed" hidden>Преобразование не найдено. Нет достаточных соответствий для оценки.</p>
+<div class="pair"><figure><figcaption>Эталон A</figcaption><img id="a" alt="Исходный A"></figure>
+<figure><figcaption>Исходный B</figcaption><img id="b" alt="Исходный B"></figure></div>
+<details open><summary>Ключевые точки ORB и сопоставление</summary>
+<div class="pair"><figure><figcaption>Точки на A</figcaption><img id="ka" alt="ORB A"></figure>
+<figure><figcaption>Точки на B</figcaption><img id="kb" alt="ORB B"></figure></div>
+<figure id="links"><figcaption>B → A · до 60 лучших пар. Зелёные приняты, красные отброшены.</figcaption><img id="matches" alt="Соответствия"></figure></details>
+<p>Ошибка — среднее расстояние до правильной позиции в A по сетке видимых точек. Прочерк означает отсутствие оценки. Время включает поиск и сопоставление точек для A1–A3, оценку преобразования и построение кадра и маски. Один замер на вариант.</p>
+<script>
+const rows=__ROWS__, el=id=>document.getElementById(id), scene=el('scene');
+const methods=[...new Set(rows.map(r=>r.method))];
+let selected=2;
+for(const name of new Set(rows.map(r=>r.case))) scene.add(new Option(name,name));
+methods.forEach((name,i)=>{
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=()=>{selected=i;render()};
+  document.querySelector('nav').append(button);
+});
+function blend(){
+  el('top').style.opacity=el('blend').value/100;
+  el('value').textContent='Доля B · '+el('blend').value+'%';
+}
+function render(){
+  const group=rows.filter(r=>r.case===scene.value), current=group[selected], i=scene.selectedIndex;
+  el('seed').textContent='Seed '+current.seed+' · 960 × 540';
+  document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===selected));
+  const body=document.querySelector('tbody');
+  body.replaceChildren();
+  group.forEach((r,j)=>{
+    const tr=body.insertRow();
+    if(j===selected) tr.className='active';
+    for(const cell of [r.method,r.error_px??'—',r.matches===null?'—':(r.inliers??0)+' / '+r.matches,
+      r.coverage===null?'—':r.coverage+'%',r.ms]) tr.insertCell().textContent=cell;
+  });
+  for(const id of ['a','b','ka','kb']) el(id).src=i+'-'+id+'.png';
+  const ok=current.status==='ok';
+  el('result').hidden=!ok;
+  el('failed').hidden=ok;
+  el('links').hidden=current.inliers===null;
+  if(!ok) return;
+  el('base').src=el('a').src;
+  el('top').src=el('raw').checked?el('b').src:current.key+'-aligned.png';
+  for(const id of ['mask','delta','matches']){
+    if(id!=='matches'||current.inliers!==null) el(id).src=current.key+'-'+id+'.png';
+  }
+  blend();
+}
+scene.selectedIndex=3;
+scene.onchange=el('raw').onchange=render;
+el('blend').oninput=blend;
+render();
+</script>
+</html>

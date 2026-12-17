@@ -12,6 +12,8 @@ uploads/*
 artifacts/
 *.db
 data/raw/
+rc3d.tar
+kc3d.tar
 weights/
 *.pt
 *.pth

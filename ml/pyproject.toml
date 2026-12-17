@@ -16,6 +16,11 @@ dependencies = [
 [project.optional-dependencies]
 detector = ["torch", "ultralytics"]
 research = ["pandas>=2", "matplotlib>=3.8"]
+tuning = ["optuna==5.1.0"]
+alignment = ["torch>=2.6", "torchvision>=0.21", "tqdm>=4", "scipy>=1.11"]
+
+[tool.setuptools.package-data]
+ml_app = ["alignment_files.json"]
 
 [tool.setuptools.packages.find]
 include = ["ml_app*"]
