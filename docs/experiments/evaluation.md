@@ -17,3 +17,12 @@ python -m tests.metrics.evaluation --annotations data/annotations/pairs.csv --co
 `--dump-failures failures.json` сохраняет ложные тревоги и пропуски для `failure_cases.md`.
 По умолчанию считается dev. Test запускается только с `--allow-test` после заморозки порогов.
 E0 и E1 отдают не больше 8 областей, пайплайн — до 50: это учитывать при сравнении precision.
+
+## Подбор порогов на dev
+
+```bash
+python -m tests.metrics.sweep --annotations data/annotations/pairs.csv --predictor tests.metrics.adapters:pipeline_compare --out sweep_e2.csv
+```
+
+Предиктор запускается один раз на пару, затем перебираются top-k и минимальный score. Строка с `+` в колонке
+`targets_met` достигает целей плана. Выбранные значения фиксируются до запуска на test.
