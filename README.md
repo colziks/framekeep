@@ -12,9 +12,15 @@ docker compose up --build
 - Frontend — http://localhost:5173
 - Backend Swagger — http://localhost:8000/docs
 
-Compose поднимает PostgreSQL, ML, Backend и Vite. В текущем каркасе работают проверки `/health` и документация API. Бизнес-ручки отвечают `501 not_implemented` до реализации задач команды.
+Compose поднимает PostgreSQL, ML, Backend и Vite. При запуске Backend применяет миграции Alembic. Сцены, дубли, кадры, сравнения и ревью сохраняются в PostgreSQL. Исходники и PNG хранятся в отдельных томах.
 
-Для разработки без Docker выполните `make install`, запустите `make run-ml` и `make run` в отдельных терминалах. Frontend запускается через `npm ci` и `npm run dev` в `frontend/`. Настройки локальных процессов задаются переменными окружения. База по умолчанию ожидается на `localhost:5432`; в Compose PostgreSQL доступен внутри сети проекта.
+Пока Backend не подключён к ML, новые сравнения остаются в `queued`. Для сохранённых результатов работают просмотр замечаний, ревью, выдача PNG и JSON-отчёт.
+
+### Локальная разработка
+
+- Установите зависимости через `make install`. Для Backend нужна база PostgreSQL. По умолчанию используются `localhost:5432` и имя базы, пользователь и пароль `framekeep`. Другой адрес можно задать переменной `DATABASE_URL` с драйвером `postgresql+psycopg`.
+- Запустите `make run` для миграций и API или `make migrate` только для миграций. Для ML используйте `make run-ml` в отдельном терминале. Для Frontend выполните `npm ci` и `npm run dev` в `frontend/`.
+- Для `make test` задайте `TEST_DATABASE_URL` с адресом отдельной тестовой базы. Тесты создают и удаляют собственные схемы. Без этой переменной проверки PostgreSQL пропускаются.
 
 ## Структура
 

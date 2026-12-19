@@ -9,8 +9,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import comparisons, health, review, scenes
-from .api.errors import validation_error
+from .api.errors import service_error, validation_error
 from .config import get_settings
+from .errors import ServiceError
 
 app = FastAPI(title="Framekeep Backend API", version="0.1.0")
 app.add_middleware(
@@ -20,6 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_exception_handler(RequestValidationError, validation_error)
+app.add_exception_handler(ServiceError, service_error)
 app.include_router(health.router)
 app.include_router(scenes.router)
 app.include_router(comparisons.router)

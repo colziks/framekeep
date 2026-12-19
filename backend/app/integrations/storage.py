@@ -2,9 +2,13 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import BinaryIO
 from uuid import UUID
 
+from PIL import Image
+
+from ..errors import InvalidImage, NotFound, UploadTooLarge
 from ..schemas import ArtifactKind
 
 
@@ -15,48 +19,40 @@ class StoredFrame:
 
 
 def save_frame(root: Path, frame_id: UUID, stream: BinaryIO, max_bytes: int) -> StoredFrame:
-    """Проверяет и атомарно сохраняет исходник по UUID.
+    """Публикует исходник по UUID только после полного декодирования."""
+    root.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=root) as staging:
+        path = Path(staging) / str(frame_id)
+        _copy_limited(stream, path, max_bytes)
+        frame = _decode_frame(path)
+        path.replace(root / str(frame_id))
+        return frame
 
-    Args:
-        root: Каталог тома исходников.
-        frame_id: UUID нового кадра.
-        stream: Бинарный поток загруженного файла.
-        max_bytes: Предельный размер файла в байтах.
-    Returns:
-        Ширина и высота декодированного кадра.
-    Calls:
-        Ограниченное копирование потока, Pillow для проверки содержимого и Path.replace.
-    """
-    # TODO
-    raise NotImplementedError
+
+def _copy_limited(stream: BinaryIO, path: Path, remaining: int) -> None:
+    with path.open("wb") as target:
+        while chunk := stream.read(min(1024 * 1024, remaining + 1)):
+            remaining -= len(chunk)
+            if remaining < 0:
+                raise UploadTooLarge("Размер кадра превышает лимит загрузки.")
+            target.write(chunk)
+
+
+def _decode_frame(path: Path) -> StoredFrame:
+    try:
+        with Image.open(path, formats=("PNG", "JPEG", "WEBP")) as image:
+            image.load()
+            return StoredFrame(*image.size)
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise InvalidImage("Ожидается корректное изображение PNG, JPEG или WebP.") from exc
 
 
 def remove_frame(root: Path, frame_id: UUID) -> None:
-    """Удаляет исходник при откате загрузки.
-
-    Args:
-        root: Каталог тома исходников.
-        frame_id: UUID удаляемого кадра.
-    Returns:
-        None после удаления или при отсутствии файла.
-    Calls:
-        Path.unlink с missing_ok.
-    """
-    # TODO
-    raise NotImplementedError
+    (root / str(frame_id)).unlink(missing_ok=True)
 
 
 def artifact_path(root: Path, comparison_id: UUID, kind: ArtifactKind) -> Path:
-    """Находит PNG по UUID сравнения и виду изображения.
-
-    Args:
-        root: Каталог тома артефактов.
-        comparison_id: UUID сравнения.
-        kind: Вид рабочего PNG.
-    Returns:
-        Путь к существующему PNG.
-    Calls:
-        Path.is_file для пути root / comparison_id / kind.png.
-    """
-    # TODO
-    raise NotImplementedError
+    path = root / str(comparison_id) / f"{kind}.png"
+    if not path.is_file():
+        raise NotFound("Превью не найдено.")
+    return path

@@ -32,14 +32,18 @@ def test_openapi_matches_registered_routes(app: FastAPI) -> None:
     assert client.get("/health").json()["status"] == "ok"
 
 
-def test_backend_upload_stub_accepts_multipart() -> None:
-    response = TestClient(backend).post(
-        f"/api/scenes/{uuid4()}/takes",
-        files={"file": ("sample.png", b"frame", "image/png")},
-        data={"timecode_ms": "10"},
-    )
-    assert response.status_code == 501
-    assert response.json()["detail"]["code"] == "not_implemented"
+def test_backend_dto_fields_match_openapi() -> None:
+    spec = backend.openapi()["components"]["schemas"]
+    runtime = get_openapi(title=backend.title, version=backend.version, routes=backend.routes)
+    schemas = runtime["components"]["schemas"]
+    for name, expected in spec.items():
+        # Ошибки обрабатываются общим обработчиком, bbox описан в DTO как tuple.
+        if name in {"ErrorResponse", "ErrorDetail", "BoundingBox"}:
+            continue
+        actual = schemas[name]
+        assert actual.get("properties", {}).keys() == expected.get("properties", {}).keys(), name
+        assert set(actual.get("required", [])) == set(expected.get("required", [])), name
+        assert actual.get("enum") == expected.get("enum"), name
 
 
 def test_ml_job_stub_validates_uuid() -> None:
