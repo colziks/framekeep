@@ -3,11 +3,12 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, File, Form, UploadFile
+from fastapi import APIRouter, Depends
 
-from ..schemas import Frame, Scene, SceneIn, TimecodeMs
+from ..schemas import Frame, Scene, SceneIn
 from ..services import scene_service
 from .dependencies import SessionDep, SettingsDep
+from .upload import TakeUpload, read_upload
 
 router = APIRouter(prefix="/api/scenes")
 
@@ -27,7 +28,6 @@ def upload_take(
     scene_id: UUID,
     session: SessionDep,
     settings: SettingsDep,
-    file: Annotated[UploadFile, File()],
-    timecode_ms: Annotated[TimecodeMs | None, Form()] = None,
+    upload: Annotated[TakeUpload, Depends(read_upload)],
 ) -> Frame:
-    return scene_service.upload_take(session, settings, scene_id, file.file, timecode_ms)
+    return scene_service.upload_take(session, settings, scene_id, upload.file.file, upload.timecode_ms)

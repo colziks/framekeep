@@ -12,8 +12,8 @@ def list_scenes(session: Session) -> list[SceneRow]:
     return list(session.scalars(select(SceneRow).order_by(SceneRow.title, SceneRow.id)))
 
 
-def get_scene(session: Session, scene_id: UUID) -> SceneRow | None:
-    return session.get(SceneRow, scene_id)
+def get_scene(session: Session, scene_id: UUID, *, for_update: bool = False) -> SceneRow | None:
+    return session.get(SceneRow, scene_id, with_for_update=for_update)
 
 
 def insert_scene(session: Session, scene: SceneRow) -> SceneRow:

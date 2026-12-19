@@ -2,6 +2,7 @@
 
 import os
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 from threading import Barrier
 from uuid import UUID, uuid4
@@ -15,12 +16,15 @@ from app.db.models import ComparisonRow, FrameRow, TakeRow
 from app.db.session import make_session_factory
 from app.integrations.ml_client import JobResult, RawFinding
 from app.main import app
+from app.repositories import scene_repo
 from app.schemas import Alignment, ArtifactKind, CoordinateSpace
-from app.services.comparison_service import save_result
+from app.services.comparison_service import get_artifact, save_result
 from fastapi.testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 from jsonschema import Draft202012Validator
 from sqlalchemy import create_engine, event, select
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.schema import CreateSchema, DropSchema
 
 from tests.fixtures.images import image_bytes
@@ -131,7 +135,7 @@ def test_scene_and_upload(client, scene, tmp_path):
 
 
 def test_rejected_uploads(client, scene, tmp_path):
-    for data, status in [(b"fake", 415), (b"x" * (1024**2 + 1), 413)]:
+    for data, status in [(b"fake", 415), (image_bytes()[:-12], 415), (b"x" * (1024**2 + 1), 413)]:
         response = _upload(client, scene, data)
         assert response.status_code == status
         _check_schema(response, "ErrorResponse")
@@ -139,6 +143,31 @@ def test_rejected_uploads(client, scene, tmp_path):
         assert _upload(client, scene, image_bytes(), timecode_ms=value).status_code == 422
     assert _upload(client, {"id": uuid4()}, image_bytes()).status_code == 404
     assert not list((tmp_path / "uploads").iterdir())
+
+
+def test_upload_at_limit_excludes_multipart_headers(client, scene, monkeypatch):
+    data = image_bytes()
+    settings = replace(get_settings(), max_upload_bytes=len(data))
+    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    assert _upload(client, scene, data, timecode_ms=0).status_code == 201
+    assert _upload(client, scene, data + b"x").status_code == 413
+
+
+@pytest.mark.anyio
+async def test_upload_stops_before_reading_entire_body(scene):
+    async def chunks():
+        yield b'--test\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\n\r\n'
+        yield b"x" * (1024**2 + 1)
+        pytest.fail("После превышения лимита тело запроса не должно дочитываться")
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.post(
+            f"/api/scenes/{scene['id']}/takes",
+            headers={"Content-Type": "multipart/form-data; boundary=test"},
+            content=chunks(),
+        )
+    assert response.status_code == 413
+    _check_schema(response, "ErrorResponse")
 
 
 def test_rollback_removes_upload(client, scene, sessions, tmp_path):
@@ -152,6 +181,27 @@ def test_rollback_removes_upload(client, scene, sessions, tmp_path):
     with sessions() as session:
         assert session.scalar(select(TakeRow)) is None
         assert session.scalar(select(FrameRow)) is None
+
+
+@pytest.mark.parametrize("can_verify", [True, False])
+def test_lost_commit_confirmation_preserves_file(client, scene, sessions, tmp_path, monkeypatch, can_verify):
+    def unavailable(*_args):
+        raise SQLAlchemyError("database unavailable")
+
+    if not can_verify:
+        monkeypatch.setattr(scene_repo, "get_frame_scene_id", unavailable)
+
+    @event.listens_for(sessions, "after_commit", once=True)
+    def lose_confirmation(_session):
+        raise RuntimeError("lost confirmation")
+
+    data = image_bytes()
+    with pytest.raises(RuntimeError, match="lost confirmation"):
+        _upload(client, scene, data)
+    with sessions() as session:
+        frame_id = session.scalar(select(FrameRow.id))
+        assert frame_id is not None
+        assert (tmp_path / "uploads" / str(frame_id)).read_bytes() == data
 
 
 def test_invalid_pair(client, scene):
@@ -228,6 +278,40 @@ def test_png_artifacts(client, completed, tmp_path):
         assert png.content == image_bytes()
 
 
+@pytest.fixture
+def reference_png(completed, tmp_path):
+    root = tmp_path / "artifacts" / str(completed.comparison_id)
+    root.mkdir(parents=True)
+    (root / "reference.png").write_bytes(image_bytes())
+    return completed
+
+
+def test_artifact_releases_connection_before_sending(sessions, reference_png):
+    with sessions() as session:
+        get_artifact(session, get_settings(), reference_png.comparison_id, ArtifactKind.reference)
+        assert not session.in_transaction()
+
+
+def test_png_ranges(client, reference_png):
+    data = image_bytes()
+    url = reference_png.artifacts.reference
+    part = client.get(url, headers={"Range": "bytes=0-15"})
+    assert part.status_code == 206
+    assert part.headers["content-range"] == f"bytes 0-15/{len(data)}"
+    assert part.content == data[:16]
+    multi = client.get(url, headers={"Range": "bytes=0-7,16-23"})
+    assert multi.status_code == 206
+    assert multi.headers["content-type"].startswith("multipart/byteranges")
+    assert client.get(url, headers={"Range": "bytes=0-7", "If-Range": '"stale"'}).content == data
+    invalid = client.get(url, headers={"Range": "invalid"})
+    assert invalid.status_code == 400
+    assert invalid.headers["content-type"].startswith("text/plain")
+    beyond = client.get(url, headers={"Range": f"bytes={len(data)}-"})
+    assert beyond.status_code == 416
+    assert beyond.headers["content-range"] == f"bytes */{len(data)}"
+    assert beyond.content == b""
+
+
 def test_review_survives_repeat_and_report_is_current(client, completed, sessions):
     comparison_id = completed.comparison_id
     url = f"/api/comparisons/{comparison_id}"
@@ -248,8 +332,6 @@ def test_rejects_nul_in_text_fields(client):
     for field in ("title", "description"):
         response = client.post("/api/scenes", json={"title": "Сцена", field: "a\0b"})
         assert response.status_code == 422
-    response = client.patch(
-        f"/api/findings/{uuid4()}/review", json={"status": "accepted", "comment": "a\0b"}
-    )
+    response = client.patch(f"/api/findings/{uuid4()}/review", json={"status": "accepted", "comment": "a\0b"})
     assert response.status_code == 422
     _check_schema(response, "ErrorResponse")

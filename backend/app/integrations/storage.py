@@ -1,6 +1,7 @@
 """Чтение и запись файлов на локальных томах."""
 
 from dataclasses import dataclass
+from io import SEEK_END
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import BinaryIO
@@ -10,6 +11,8 @@ from PIL import Image
 
 from ..errors import InvalidImage, NotFound, UploadTooLarge
 from ..schemas import ArtifactKind
+
+_PNG_IEND = bytes.fromhex("00000000 49454e44 ae426082")
 
 
 @dataclass(frozen=True)
@@ -34,7 +37,7 @@ def _copy_limited(stream: BinaryIO, path: Path, remaining: int) -> None:
         while chunk := stream.read(min(1024 * 1024, remaining + 1)):
             remaining -= len(chunk)
             if remaining < 0:
-                raise UploadTooLarge("Размер кадра превышает лимит загрузки.")
+                raise UploadTooLarge
             target.write(chunk)
 
 
@@ -42,9 +45,20 @@ def _decode_frame(path: Path) -> StoredFrame:
     try:
         with Image.open(path, formats=("PNG", "JPEG", "WEBP")) as image:
             image.load()
+            if image.format == "PNG":
+                _verify_png(path)
             return StoredFrame(*image.size)
     except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
         raise InvalidImage("Ожидается корректное изображение PNG, JPEG или WebP.") from exc
+
+
+def _verify_png(path: Path) -> None:
+    with path.open("rb") as stream, Image.open(stream, formats=("PNG",)) as png:
+        png.verify()
+        # Pillow прекращает проверку перед CRC завершающего блока IEND.
+        stream.seek(-len(_PNG_IEND), SEEK_END)
+        if stream.read() != _PNG_IEND:
+            raise ValueError("Повреждён завершающий блок PNG.")
 
 
 def remove_frame(root: Path, frame_id: UUID) -> None:

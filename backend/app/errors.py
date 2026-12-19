@@ -18,7 +18,8 @@ class ReportNotReady(ServiceError):
 
 
 class UploadTooLarge(ServiceError):
-    pass
+    def __init__(self) -> None:
+        super().__init__("Размер кадра превышает лимит загрузки.")
 
 
 class InvalidImage(ServiceError):

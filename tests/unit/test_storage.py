@@ -20,11 +20,27 @@ def test_save_frame_preserves_original_at_size_limit(tmp_path: Path, image_forma
     assert (tmp_path / str(frame_id)).read_bytes() == data
 
 
-def test_invalid_image_leaves_no_files(tmp_path: Path) -> None:
-    for data in (b"invalid", image_bytes("GIF"), image_bytes()[:45]):
-        with pytest.raises(InvalidImage):
-            storage.save_frame(tmp_path, uuid4(), BytesIO(data), max_bytes=len(data))
-        assert not list(tmp_path.iterdir())
+def _png_with_bad_idat_crc() -> bytes:
+    data = bytearray(image_bytes())
+    data[-13] ^= 1  # Последний байт CRC блока IDAT перед 12-байтовым IEND.
+    return bytes(data)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        pytest.param(b"invalid", id="invalid"),
+        pytest.param(image_bytes("GIF"), id="gif"),
+        pytest.param(image_bytes()[:45], id="truncated-idat"),
+        pytest.param(image_bytes()[:-12], id="missing-iend"),
+        pytest.param(image_bytes()[:-1], id="truncated-iend-crc"),
+        pytest.param(_png_with_bad_idat_crc(), id="bad-idat-crc"),
+    ],
+)
+def test_invalid_image_leaves_no_files(tmp_path: Path, data: bytes) -> None:
+    with pytest.raises(InvalidImage):
+        storage.save_frame(tmp_path, uuid4(), BytesIO(data), max_bytes=len(data))
+    assert not list(tmp_path.iterdir())
 
 
 def test_oversized_upload_stops_reading_at_first_extra_byte(tmp_path: Path) -> None:

@@ -79,9 +79,10 @@ def save_result(session: Session, comparison_id: UUID, result: JobResult) -> Com
 
 
 def get_artifact(session: Session, settings: Settings, comparison_id: UUID, kind: ArtifactKind) -> Path:
-    row = _require_comparison(session, comparison_id)
-    if row.status != ComparisonStatus.done or kind not in (row.artifacts or []):
-        raise NotFound("Превью недоступно.")
+    with session.begin():
+        row = _require_comparison(session, comparison_id)
+        if row.status != ComparisonStatus.done or kind not in (row.artifacts or []):
+            raise NotFound("Превью недоступно.")
     return storage.artifact_path(settings.artifacts_dir, comparison_id, kind)
 
 
