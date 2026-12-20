@@ -1,5 +1,5 @@
 import numpy as np
-from ml.ml_app.cv.diff import compute_difference, extract_regions
+from ml_app.cv.diff import compute_difference, extract_regions
 
 def create_start_images():
     img1 = np.ones((256, 256, 3), dtype=np.uint8) * 134
