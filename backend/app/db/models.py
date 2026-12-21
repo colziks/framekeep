@@ -47,6 +47,7 @@ class ComparisonRow(Base):
     reference_frame_id: Mapped[UUID] = mapped_column(ForeignKey("frame.id"))
     candidate_frame_id: Mapped[UUID] = mapped_column(ForeignKey("frame.id"))
     status: Mapped[str] = mapped_column(String(32))
+    ml_attempt: Mapped[int] = mapped_column(server_default="1")
     algo_version: Mapped[str | None]
     alignment: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     coordinate_space: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))

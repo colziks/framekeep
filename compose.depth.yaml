@@ -1,0 +1,16 @@
+# Только для проверки экспериментальной регистрации. Базовый compose.yaml остаётся без весов.
+services:
+  ml:
+    build:
+      args:
+        ALIGNMENT_BACKEND: depth
+    environment:
+      ALIGNMENT_BACKEND: depth
+      ALIGNMENT_ASSETS: /opt/alignment
+    volumes:
+      - ./artifacts/xfeat/modules:/opt/alignment/xfeat/modules:ro
+      - ./artifacts/xfeat/weights:/opt/alignment/xfeat/weights:ro
+      - ./artifacts/xfeat/LICENSE:/opt/alignment/xfeat/LICENSE:ro
+      - ./artifacts/depth/metric_depth:/opt/alignment/depth/metric_depth:ro
+      - ./artifacts/depth/model.pth:/opt/alignment/depth/model.pth:ro
+      - ./artifacts/depth/LICENSE:/opt/alignment/depth/LICENSE:ro

@@ -5,12 +5,15 @@ from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 Count = Annotated[int, Field(ge=0)]
+TimecodeMs = Annotated[int, Field(ge=0, le=2**63 - 1)]
 Dimension = Annotated[int, Field(gt=0)]
 Ratio = Annotated[float, Field(ge=0, le=1)]
-Comment = Annotated[str, Field(max_length=2000)]
+# PostgreSQL запрещает нулевой символ в текстовых полях.
+Text = Annotated[str, Field(pattern=r"^[^\u0000]*$")]
+Comment = Annotated[Text, Field(max_length=2000)]
 BoundingBox = tuple[Count, Count, Dimension, Dimension]
 
 
@@ -60,6 +63,8 @@ class FindingSource(StrEnum):
 
 
 class Health(BaseModel):
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
+
     status: Literal["ok"] = "ok"
     model_mode: ModelMode
 
@@ -121,11 +126,13 @@ class Comparison(BaseModel):
 
 
 class SceneIn(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    description: str = ""
+    title: Text = Field(min_length=1, max_length=200)
+    description: Text = ""
 
 
 class Scene(SceneIn):
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
+
     id: UUID
 
 
@@ -134,7 +141,7 @@ class Frame(BaseModel):
     take_id: UUID
     width: Dimension
     height: Dimension
-    timecode_ms: Count | None
+    timecode_ms: TimecodeMs | None
 
 
 class ComparisonIn(BaseModel):

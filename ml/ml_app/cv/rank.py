@@ -3,16 +3,23 @@
 from ..schemas import RawFinding
 
 
-def rank_findings(findings: list[RawFinding], limit: int) -> list[RawFinding]:
+def rank_findings(
+    findings: list[RawFinding],
+    limit: int,
+) -> list[RawFinding]:
     """Упорядочивает области по score и ограничивает размер результата.
 
-    Args:
-        findings: Найденные регионы в координатах A.
-        limit: Максимальное число возвращаемых регионов.
-    Returns:
-        Ранжированные области с воспроизводимым порядком при равных score.
-    Calls:
-        sorted с детерминированным ключом.
+    При равных score используется детерминированный порядок.
     """
-    # TODO
-    raise NotImplementedError
+    if limit < 0:
+        raise ValueError("limit must be non-negative")
+
+    return sorted(
+        findings,
+        key=lambda finding: (
+            -finding.score,
+            finding.bbox_xywh,
+            finding.type,
+            finding.source,
+        ),
+    )[:limit]

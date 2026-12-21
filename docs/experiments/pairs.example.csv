@@ -1,0 +1,4 @@
+pair_id,scene_id,split,is_positive,change_type,frame_a,frame_b,bbox_xywh
+ex_001,scene_a,dev,True,move,data/samples/ex_001_ref.jpg,data/samples/ex_001_cand.jpg,"[[312,244,83,91],[540,250,80,90]]"
+ex_002,scene_a,dev,False,none,data/samples/ex_002_ref.jpg,data/samples/ex_002_cand.jpg,[]
+ex_003,scene_b,test,True,delete,data/samples/ex_003_ref.jpg,data/samples/ex_003_cand.jpg,"[[700,380,90,50]]"
