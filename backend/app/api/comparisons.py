@@ -7,19 +7,19 @@ from fastapi.responses import FileResponse
 
 from ..schemas import ArtifactKind, Comparison, ComparisonIn, ComparisonReport
 from ..services import comparison_service
-from .dependencies import SessionDep, SettingsDep
+from .dependencies import MLClientDep, SessionDep, SettingsDep
 
 router = APIRouter(prefix="/api/comparisons")
 
 
 @router.post("", status_code=202, operation_id="create_comparison")
-def create_comparison(payload: ComparisonIn, session: SessionDep) -> Comparison:
-    return comparison_service.create_comparison(session, payload)
+def create_comparison(payload: ComparisonIn, session: SessionDep, ml: MLClientDep) -> Comparison:
+    return comparison_service.create_comparison(session, payload, ml)
 
 
 @router.get("/{comparison_id}", operation_id="get_comparison")
-def get_comparison(comparison_id: UUID, session: SessionDep) -> Comparison:
-    return comparison_service.get_comparison(session, comparison_id)
+def get_comparison(comparison_id: UUID, session: SessionDep, ml: MLClientDep) -> Comparison:
+    return comparison_service.get_comparison(session, comparison_id, ml)
 
 
 @router.get(

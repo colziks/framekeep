@@ -20,7 +20,7 @@ def get_comparison(
     *,
     for_update: bool = False,
 ) -> ComparisonRow | None:
-    return session.get(ComparisonRow, comparison_id, with_for_update=for_update, populate_existing=for_update)
+    return session.get(ComparisonRow, comparison_id, with_for_update=for_update, populate_existing=True)
 
 
 def update_comparison(session: Session, comparison: ComparisonRow) -> ComparisonRow:

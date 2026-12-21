@@ -1,32 +1,34 @@
 """Публичный сценарий с PostgreSQL и заранее заданным результатом анализа."""
 
-import os
+import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
-from pathlib import Path
-from threading import Barrier
+from threading import Barrier, Event
+from unittest.mock import Mock
 from uuid import UUID, uuid4
 
 import pytest
-from alembic import command
-from alembic.config import Config
-from app.api.dependencies import get_session
 from app.config import get_settings
-from app.db.models import ComparisonRow, FrameRow, TakeRow
-from app.db.session import make_session_factory
+from app.db.models import ComparisonRow, FindingRow, FrameRow, TakeRow
 from app.integrations.ml_client import JobResult, RawFinding
 from app.main import app
 from app.repositories import scene_repo
-from app.schemas import Alignment, ArtifactKind, CoordinateSpace
-from app.services.comparison_service import get_artifact, save_result
-from fastapi.testclient import TestClient
-from httpx import ASGITransport, AsyncClient
+from app.schemas import Alignment, ArtifactKind, Comparison, CoordinateSpace
+from app.services.comparison_service import get_artifact
+from httpx import (
+    ASGITransport,
+    AsyncClient,
+    Client,
+    ConnectError,
+    MockTransport,
+    ReadTimeout,
+    Response,
+)
 from jsonschema import Draft202012Validator
-from sqlalchemy import create_engine, event, select
-from sqlalchemy.engine import make_url
+from sqlalchemy import event, select
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.schema import CreateSchema, DropSchema
 
+from tests.fixtures.backend import compare, upload
 from tests.fixtures.images import image_bytes
 
 _MULTIPART_HEADERS = {"Content-Type": "multipart/form-data; boundary=test"}
@@ -34,69 +36,28 @@ _FILE_PART = b'--test\r\nContent-Disposition: form-data; name="file"; filename="
 
 
 @pytest.fixture
-def sessions(monkeypatch, tmp_path):
-    url = os.getenv("TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Для интеграционных тестов нужен TEST_DATABASE_URL с PostgreSQL")
-    schema = f"test_{uuid4().hex}"
-    engine = create_engine(url)
-    with engine.begin() as conn:
-        conn.execute(CreateSchema(schema))
-    test_url = make_url(url).update_query_dict({"options": f"-csearch_path={schema}"})
-    monkeypatch.setenv("DATABASE_URL", test_url.render_as_string(hide_password=False))
-    monkeypatch.setenv("UPLOADS_DIR", str(tmp_path / "uploads"))
-    monkeypatch.setenv("ARTIFACTS_DIR", str(tmp_path / "artifacts"))
-    monkeypatch.setenv("MAX_UPLOAD_MB", "1")
-    try:
-        command.upgrade(Config(Path(__file__).parents[2] / "backend/alembic.ini"), "head")
-        yield make_session_factory(get_settings())
-    finally:
-        with engine.begin() as conn:
-            conn.execute(DropSchema(schema, cascade=True))
-        engine.dispose()
+def ml_handler():
+    return Mock(return_value=Response(503))
 
 
 @pytest.fixture
-def client(sessions, monkeypatch):
-    def session_override():
-        with sessions() as session:
-            yield session
-
-    monkeypatch.setitem(app.dependency_overrides, get_session, session_override)
-    with TestClient(app) as client:
+def ml_client(ml_handler):
+    with Client(base_url="http://ml", transport=MockTransport(ml_handler)) as client:
         yield client
 
 
 @pytest.fixture
-def scene(client):
-    response = client.post("/api/scenes", json={"title": "Сцена 1"})
-    assert response.status_code == 201
-    return response.json()
-
-
-def _upload(client, scene, data, **fields):
-    return client.post(
-        f"/api/scenes/{scene['id']}/takes",
-        files={"file": ("sample.png", data, "image/png")},
-        data=fields,
-    )
-
-
-def _compare(client, reference, candidate):
-    return client.post(
-        "/api/comparisons",
-        json={"reference_frame_id": reference, "candidate_frame_id": candidate},
-    )
-
-
-@pytest.fixture
 def comparison_id(client, scene):
-    frames = [_upload(client, scene, image_bytes()).json() for _ in range(2)]
+    frames = [upload(client, scene, image_bytes()).json() for _ in range(2)]
     assert frames[0]["take_id"] != frames[1]["take_id"]
-    response = _compare(client, frames[0]["id"], frames[1]["id"])
+    response = compare(client, frames[0]["id"], frames[1]["id"])
     assert response.status_code == 202
     assert response.json()["status"] == "queued"
     return UUID(response.json()["comparison_id"])
+
+
+def _status(job_id, status, error=None):
+    return Response(200, json={"job_id": str(job_id), "status": status, "error": error})
 
 
 def _result(job_id, *, manual=False):
@@ -115,7 +76,7 @@ def _result(job_id, *, manual=False):
         coordinate_space=CoordinateSpace(width=16, height=12, scale_to_original=1.0),
         findings=[] if manual else [finding],
         artifacts=[] if manual else list(ArtifactKind),
-    )
+    ).model_dump(mode="json")
 
 
 def _check_schema(response, name):
@@ -137,7 +98,7 @@ def _assert_no_uploads(sessions, tmp_path):
 def test_scene_and_upload(client, scene, tmp_path, timecode, expected):
     assert client.get("/api/scenes").json() == [scene]
     data = image_bytes()
-    response = _upload(client, scene, data, timecode_ms=timecode)
+    response = upload(client, scene, data, timecode_ms=timecode)
     assert response.status_code == 201
     _check_schema(response, "Frame")
     frame = response.json()
@@ -147,12 +108,12 @@ def test_scene_and_upload(client, scene, tmp_path, timecode, expected):
 
 def test_rejected_uploads(client, scene, sessions, tmp_path):
     for data, status in [(b"fake", 415), (image_bytes()[:-12], 415), (b"x" * (1024**2 + 1), 413)]:
-        response = _upload(client, scene, data)
+        response = upload(client, scene, data)
         assert response.status_code == status
         _check_schema(response, "ErrorResponse")
     for value in (-1, 2**63):
-        assert _upload(client, scene, image_bytes(), timecode_ms=value).status_code == 422
-    assert _upload(client, {"id": uuid4()}, image_bytes()).status_code == 404
+        assert upload(client, scene, image_bytes(), timecode_ms=value).status_code == 422
+    assert upload(client, {"id": uuid4()}, image_bytes()).status_code == 404
     _assert_no_uploads(sessions, tmp_path)
 
 
@@ -160,8 +121,8 @@ def test_upload_at_limit_excludes_multipart_headers(client, scene, monkeypatch):
     data = image_bytes()
     settings = replace(get_settings(), max_upload_bytes=len(data))
     monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
-    assert _upload(client, scene, data, timecode_ms=0).status_code == 201
-    assert _upload(client, scene, data + b"x").status_code == 413
+    assert upload(client, scene, data, timecode_ms=0).status_code == 201
+    assert upload(client, scene, data + b"x").status_code == 413
 
 
 def test_incomplete_multipart_rejected(client, scene, sessions, tmp_path):
@@ -201,7 +162,7 @@ def test_insert_failure_removes_upload_while_db_unavailable(client, scene, sessi
     event.listen(sessions, "before_flush", _database_unavailable, once=True)
     monkeypatch.setattr(scene_repo, "get_frame_scene_id", _database_unavailable)
     with pytest.raises(SQLAlchemyError, match="database unavailable"):
-        _upload(client, scene, image_bytes())
+        upload(client, scene, image_bytes())
     _assert_no_uploads(sessions, tmp_path)
 
 
@@ -211,7 +172,7 @@ def test_rollback_removes_upload(client, scene, sessions, tmp_path):
         raise RuntimeError("commit failed")
 
     with pytest.raises(RuntimeError, match="commit failed"):
-        _upload(client, scene, image_bytes())
+        upload(client, scene, image_bytes())
     _assert_no_uploads(sessions, tmp_path)
 
 
@@ -226,7 +187,7 @@ def test_lost_commit_confirmation_preserves_file(client, scene, sessions, tmp_pa
 
     data = image_bytes()
     with pytest.raises(RuntimeError, match="lost confirmation"):
-        _upload(client, scene, data)
+        upload(client, scene, data)
     with sessions() as session:
         frame_id = session.scalar(select(FrameRow.id))
         assert frame_id is not None
@@ -235,10 +196,10 @@ def test_lost_commit_confirmation_preserves_file(client, scene, sessions, tmp_pa
 
 def test_invalid_pair(client, scene):
     other = client.post("/api/scenes", json={"title": "Другая сцена"}).json()
-    a, b = [_upload(client, s, image_bytes()).json()["id"] for s in (scene, other)]
-    assert _compare(client, a, a).status_code == 422
-    assert _compare(client, a, b).status_code == 422
-    assert _compare(client, a, str(uuid4())).status_code == 404
+    a, b = [upload(client, s, image_bytes()).json()["id"] for s in (scene, other)]
+    assert compare(client, a, a).status_code == 422
+    assert compare(client, a, b).status_code == 422
+    assert compare(client, a, str(uuid4())).status_code == 404
 
 
 def test_unavailable_results(client, comparison_id, sessions):
@@ -258,41 +219,196 @@ def test_unavailable_results(client, comparison_id, sessions):
     assert client.patch(f"/api/findings/{uuid4()}/review", json={"status": "pending"}).status_code == 404
 
 
-def test_manual_alignment(client, comparison_id, sessions):
-    with sessions() as session:
-        save_result(session, comparison_id, _result(comparison_id, manual=True))
-    response = client.get(f"/api/comparisons/{comparison_id}/report")
+def test_resubmit_and_retry(client, scene, sessions, ml_handler):
+    frames = [upload(client, scene, image_bytes()).json()["id"] for _ in range(2)]
+
+    def offline(request):
+        job = json.loads(request.content)
+        assert sessions.kw["bind"].pool.checkedout() == 0
+        with sessions() as session:
+            assert session.get(ComparisonRow, UUID(job["job_id"])).status == "queued"
+        raise ConnectError("ML offline")
+
+    ml_handler.side_effect = offline
+    created = compare(client, *frames).json()
+    job_id = created["comparison_id"]
+    assert created["status"] == "queued"
+    url = f"/api/comparisons/{job_id}"
+    ml_handler.side_effect = [
+        Response(404), _status(job_id, "running"),
+        ReadTimeout("timeout"), Response(503),
+        _status(job_id, "done"), Response(409),
+        _status(job_id, "done"), Response(404),
+        Response(404), _status(job_id, "queued"),
+        _status(job_id, "done"), Response(200, json=_result(job_id)),
+    ]
+    for expected in ["running"] * 5 + ["queued", "done"]:
+        assert client.get(url).json()["status"] == expected
+    requests = [call.args[0] for call in ml_handler.call_args_list]
+    payload = {"job_id": job_id, "reference_frame_id": frames[0], "candidate_frame_id": frames[1]}
+    assert [json.loads(r.content) for r in requests if r.method == "POST"] == [payload] * 3
+    assert {r.url.path for r in requests} == {"/api/jobs", f"/api/jobs/{job_id}", f"/api/jobs/{job_id}/result"}
+
+
+@pytest.mark.parametrize(("code", "reason"), [(404, "frame_not_found"), (409, "job_conflict"), (422, "invalid")])
+def test_rejected_submission(client, scene, ml_handler, code, reason):
+    frames = [upload(client, scene, image_bytes()).json()["id"] for _ in range(2)]
+    error = {"code": reason, "message": "Ошибка отправки"}
+    ml_handler.return_value = Response(code, json={"detail": error})
+    body = compare(client, *frames).json()
+    assert body["status"] == "failed" and body["error"] == error
+    assert client.get(f"/api/comparisons/{body['comparison_id']}").json() == body
+    ml_handler.assert_called_once()
+
+
+def test_failed_job(client, comparison_id, ml_handler):
+    error = {"code": "analysis_failed", "message": "Сравнение не удалось"}
+    ml_handler.side_effect = [_status(comparison_id, "failed", error)]
+    url = f"/api/comparisons/{comparison_id}"
+    body = client.get(url).json()
+    assert body["status"] == "failed" and body["error"] == error
+    assert client.get(url).json() == body
+    assert client.get(f"{url}/report").status_code == 409
+
+
+@pytest.mark.parametrize("bad", ["json", "job_id", "error", "result_id", "status", "artifacts"])
+def test_invalid_ml_response(client, comparison_id, ml_handler, bad):
+    result = _result(comparison_id)
+    if bad == "result_id":
+        result["job_id"] = str(uuid4())
+    if bad == "status":
+        result["status"] = "needs_manual_alignment"
+    if bad == "artifacts":
+        result["artifacts"].pop()
+    status = {
+        "json": Response(200, content=b"{"),
+        "job_id": _status(uuid4(), "done"),
+        "error": _status(comparison_id, "failed"),
+    }.get(bad, _status(comparison_id, "done"))
+    ml_handler.side_effect = [status, Response(200, json=result)]
+    url = f"/api/comparisons/{comparison_id}"
+    body = client.get(url).json()
+    assert body["status"] == "failed" and body["error"]["code"] == "invalid_ml_response"
+    assert body["findings"] == [] and body["artifacts"] is None
+    assert client.get(url).json() == body
+
+
+def test_manual_alignment(client, comparison_id, ml_handler):
+    result = _result(comparison_id, manual=True)
+    ml_handler.side_effect = [_status(comparison_id, result["status"]), Response(200, json=result)]
+    url = f"/api/comparisons/{comparison_id}"
+    assert client.get(url).json()["status"] == "needs_manual_alignment"
+    response = client.get(f"{url}/report")
     _check_schema(response, "ComparisonReport")
     assert response.json()["comparison"]["status"] == "needs_manual_alignment"
     assert response.json()["summary"] == {"pending": 0, "accepted": 0, "rejected": 0}
 
 
-def test_concurrent_result(client, comparison_id, sessions):
+def test_result_rollback_and_retry(client, comparison_id, sessions, ml_handler):
+    url = f"/api/comparisons/{comparison_id}"
+    ml_handler.side_effect = [
+        _status(comparison_id, "done"), Response(200, json=_result(comparison_id)),
+    ] * 2
+    event.listen(sessions, "after_flush", _database_unavailable, once=True)
+    with pytest.raises(SQLAlchemyError, match="database unavailable"):
+        client.get(url)
+    with sessions() as session:
+        assert session.get(ComparisonRow, comparison_id).status == "queued"
+        assert session.scalar(select(FindingRow)) is None
+    result = client.get(url).json()
+    assert result["status"] == "done" and len(result["findings"]) == 1
+
+
+def test_concurrent_result(client, comparison_id, ml_handler):
     result = _result(comparison_id)
     barrier = Barrier(2, timeout=5)
 
-    def save():
-        with sessions() as session:
+    def serve(request):
+        if request.url.path.endswith("/result"):
             barrier.wait()
-            return save_result(session, comparison_id, result)
+            return Response(200, json=result)
+        return _status(comparison_id, "done")
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        first, second = [pool.submit(save) for _ in range(2)]
-        assert first.result() == second.result()
-
+    ml_handler.side_effect = serve
     url = f"/api/comparisons/{comparison_id}"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first, second = pool.map(client.get, [url, url])
     response = client.get(url)
+    assert first.json() == second.json() == response.json()
     _check_schema(response, "Comparison")
-    comparison = response.json()
-    (finding,) = comparison["findings"]
+    (finding,) = response.json()["findings"]
     assert finding["bbox_xywh"] == [1, 2, 3, 4]
     assert finding["review_status"] == "pending"
 
 
+def test_result_from_before_ml_restart_is_ignored(client, comparison_id, ml_handler):
+    url = f"/api/comparisons/{comparison_id}"
+    waiting, release = Event(), Event()
+    old = _result(comparison_id)
+    new = _result(comparison_id)
+    new["coordinate_space"]["width"] = 32
+
+    def serve(request):
+        if request.method == "POST":
+            return _status(comparison_id, "queued")
+        if request.url.path.endswith("/result"):
+            if release.is_set():
+                return Response(200, json=new)
+            waiting.set()
+            assert release.wait(timeout=5)
+            return Response(200, json=old)
+        if waiting.is_set() and not release.is_set():
+            return Response(404)
+        return _status(comparison_id, "done")
+
+    ml_handler.side_effect = serve
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        late = pool.submit(client.get, url)
+        assert waiting.wait(timeout=5)
+        assert client.get(url).json()["status"] == "queued"
+        release.set()
+        assert late.result().json()["status"] == "queued"
+    assert client.get(url).json()["coordinate_space"] == new["coordinate_space"]
+
+
+@pytest.mark.parametrize("submitted", [False, True])
+def test_poll_during_resubmission(client, comparison_id, ml_handler, submitted):
+    url = f"/api/comparisons/{comparison_id}"
+    ml_handler.return_value = _status(comparison_id, "running")
+    assert client.get(url).json()["status"] == "running"
+    waiting, release = Event(), Event()
+    after_restart = [_status(comparison_id, "queued"), _status(comparison_id, "running")]
+    statuses = iter([Response(404), *(after_restart if submitted else [Response(404)])])
+
+    def serve(request):
+        if request.method == "GET":
+            return next(statuses)
+        assert not waiting.is_set(), "Одновременная отправка одного задания"
+        waiting.set()
+        assert release.wait(timeout=5)
+        return _status(comparison_id, "queued")
+
+    ml_handler.side_effect = serve
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        retry = pool.submit(client.get, url)
+        assert waiting.wait(timeout=5)
+        try:
+            if submitted:
+                # Новая очередь перешла к обработке до доставки ответа на POST.
+                assert client.get(url).json()["status"] == "queued"
+            expected = "running" if submitted else "queued"
+            assert client.get(url).json()["status"] == expected
+        finally:
+            release.set()
+        assert retry.result().json()["status"] == expected
+
+
 @pytest.fixture
-def completed(comparison_id, sessions):
-    with sessions() as session:
-        return save_result(session, comparison_id, _result(comparison_id))
+def completed(client, comparison_id, ml_handler):
+    ml_handler.side_effect = [
+        _status(comparison_id, "done"), Response(200, json=_result(comparison_id)),
+    ]
+    return Comparison.model_validate(client.get(f"/api/comparisons/{comparison_id}").json())
 
 
 def test_png_artifacts(client, completed, tmp_path):
@@ -343,14 +459,37 @@ def test_png_ranges(client, reference_png):
     assert beyond.content == b""
 
 
-def test_review_survives_repeat_and_report_is_current(client, completed, sessions):
-    comparison_id = completed.comparison_id
+@pytest.mark.parametrize("late_status", ["done", "running", "failed", "queued", "timeout", "missing"])
+def test_review_survives_late_response(client, comparison_id, ml_handler, late_status):
     url = f"/api/comparisons/{comparison_id}"
-    review = f"/api/findings/{completed.findings[0].id}/review"
-    accepted = client.patch(review, json={"status": "accepted", "comment": "Вижу отличие"}).json()
+    waiting, release = Event(), Event()
+    result = _result(comparison_id)
+
+    def serve(request):
+        assert request.method == "GET", "Завершённое сравнение повторно отправлено в ML"
+        if request.url.path.endswith("/result"):
+            return Response(200, json=result)
+        if not waiting.is_set():
+            waiting.set()
+            assert release.wait(timeout=5)
+            if late_status == "timeout":
+                raise ReadTimeout("timeout")
+            if late_status == "missing":
+                return Response(404)
+            error = {"code": "analysis_failed", "message": "Ошибка"} if late_status == "failed" else None
+            return _status(comparison_id, late_status, error)
+        return _status(comparison_id, "done")
+
+    ml_handler.side_effect = serve
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        late = pool.submit(client.get, url)
+        assert waiting.wait(timeout=5)
+        (finding,) = client.get(url).json()["findings"]
+        review = f"/api/findings/{finding['id']}/review"
+        accepted = client.patch(review, json={"status": "accepted", "comment": "Вижу отличие"}).json()
+        release.set()
+        assert late.result().json()["findings"] == [accepted]
     assert accepted["comment"] == "Вижу отличие"
-    with sessions() as session:
-        save_result(session, comparison_id, _result(comparison_id))
     report = client.get(f"{url}/report")
     _check_schema(report, "ComparisonReport")
     assert report.json()["comparison"]["findings"] == [accepted]
