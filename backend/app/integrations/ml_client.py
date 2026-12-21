@@ -3,7 +3,7 @@
 from typing import Literal
 from uuid import UUID
 
-from httpx import Client
+from httpx import Client, Response
 from pydantic import BaseModel
 
 from ..schemas import (
@@ -12,6 +12,7 @@ from ..schemas import (
     BoundingBox,
     ComparisonStatus,
     CoordinateSpace,
+    ErrorResponse,
     FindingSource,
     FindingType,
     JobFailure,
@@ -49,45 +50,34 @@ class JobResult(BaseModel):
 
 
 def submit_job(client: Client, payload: JobIn) -> JobStatus:
-    """Отправляет пару кадров на обработку.
-
-    Args:
-        client: HTTP-клиент с ML_BASE_URL и таймаутом.
-        payload: UUID задания и двух исходников.
-    Returns:
-        Состояние принятого или повторно запрошенного задания.
-    Calls:
-        client.post к /api/jobs и JobStatus.model_validate.
-    """
-    # TODO
-    raise NotImplementedError
+    response = client.post("/api/jobs", json=payload.model_dump(mode="json"))
+    return _read_status(response, payload.job_id)
 
 
 def get_job_status(client: Client, job_id: UUID) -> JobStatus | None:
-    """Запрашивает текущее состояние задания.
-
-    Args:
-        client: HTTP-клиент с ML_BASE_URL и таймаутом.
-        job_id: UUID задания.
-    Returns:
-        Состояние или None для HTTP 404.
-    Calls:
-        client.get к /api/jobs/{job_id} и JobStatus.model_validate.
-    """
-    # TODO
-    raise NotImplementedError
+    response = client.get(f"/api/jobs/{job_id}")
+    return None if response.status_code == 404 else _read_status(response, job_id)
 
 
-def get_job_result(client: Client, job_id: UUID) -> JobResult:
-    """Получает результат завершённого задания.
+def get_job_result(client: Client, job_id: UUID) -> JobResult | None:
+    response = client.get(f"/api/jobs/{job_id}/result")
+    if response.status_code in (404, 409):
+        # Между чтением статуса и результата ML мог перезапуститься.
+        return None
+    return JobResult.model_validate_json(_content(response))
 
-    Args:
-        client: HTTP-клиент с ML_BASE_URL и таймаутом.
-        job_id: UUID задания.
-    Returns:
-        Диагностика, замечания и виды доступных рабочих PNG.
-    Calls:
-        client.get к /api/jobs/{job_id}/result и JobResult.model_validate.
-    """
-    # TODO
-    raise NotImplementedError
+
+def _content(response: Response) -> bytes:
+    if response.is_client_error and response.status_code not in (408, 429):
+        raise ValueError(f"ML отклонил запрос: HTTP {response.status_code}")
+    return response.raise_for_status().content
+
+
+def _read_status(response: Response, job_id: UUID) -> JobStatus:
+    if response.status_code in (404, 409, 422):
+        detail = ErrorResponse.model_validate_json(response.content).detail
+        return JobStatus(job_id=job_id, status=ComparisonStatus.failed, error=JobFailure(**detail.model_dump()))
+    status = JobStatus.model_validate_json(_content(response))
+    if status.job_id != job_id or (status.status == ComparisonStatus.failed) != (status.error is not None):
+        raise ValueError("Некорректный статус задания ML.")
+    return status

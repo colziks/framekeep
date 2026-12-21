@@ -39,12 +39,6 @@ paths:
                 type: "array"
                 items:
                   $ref: "#/components/schemas/Scene"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
     post:
       tags:
         - "Scenes"
@@ -65,12 +59,6 @@ paths:
                 $ref: "#/components/schemas/Scene"
         "422":
           description: "Запрос не прошёл валидацию."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
           content:
             application/json:
               schema:
@@ -103,6 +91,7 @@ paths:
                 timecode_ms:
                   type: "integer"
                   minimum: 0
+                  maximum: 9223372036854775807
       responses:
         "201":
           description: "Дубль и кадр сохранены."
@@ -130,12 +119,6 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "422":
           description: "Запрос не прошёл валидацию."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
           content:
             application/json:
               schema:
@@ -172,12 +155,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
   "/api/comparisons/{comparison_id}":
     get:
       tags:
@@ -210,12 +187,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
   "/api/comparisons/{comparison_id}/artifacts/{kind}":
     get:
       tags:
@@ -234,28 +205,72 @@ paths:
           required: true
           schema:
             $ref: "#/components/schemas/ArtifactKind"
+        - name: "Range"
+          in: "header"
+          description: "Один или несколько диапазонов байтов PNG."
+          schema:
+            type: "string"
+          example: "bytes=0-7"
+        - name: "If-Range"
+          in: "header"
+          description: "Если значение не совпадает с ETag или Last-Modified, сервер вернёт весь файл."
+          schema:
+            type: "string"
       responses:
         "200":
           description: "Изображение в рабочем пространстве A."
+          headers:
+            Accept-Ranges:
+              schema:
+                type: "string"
+                const: "bytes"
           content:
             image/png:
               schema:
                 type: "string"
                 format: "binary"
+        "206":
+          description: "Один диапазон байтов PNG или несколько частей multipart/byteranges."
+          headers:
+            Accept-Ranges:
+              schema:
+                type: "string"
+                const: "bytes"
+            Content-Range:
+              description: "Для нескольких диапазонов заголовок передаётся в каждой части."
+              schema:
+                type: "string"
+              example: "bytes 0-7/1024"
+          content:
+            image/png:
+              schema:
+                type: "string"
+                format: "binary"
+            multipart/byteranges:
+              schema:
+                type: "string"
+                format: "binary"
+        "400":
+          description: "Некорректный заголовок Range."
+          content:
+            text/plain:
+              schema:
+                type: "string"
         "404":
           description: "Сравнение или артефакт не найден."
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        "416":
+          description: "Начало диапазона за пределами файла. Тело ответа пустое."
+          headers:
+            Content-Range:
+              schema:
+                type: "string"
+              example: "bytes */1024"
         "422":
           description: "Запрос не прошёл валидацию."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
           content:
             application/json:
               schema:
@@ -299,12 +314,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
   "/api/comparisons/{comparison_id}/report":
     get:
       tags:
@@ -339,12 +348,6 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "422":
           description: "Запрос не прошёл валидацию."
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-        "501":
-          description: "Операция пока доступна в виде заглушки."
           content:
             application/json:
               schema:
@@ -492,10 +495,12 @@ components:
       properties:
         title:
           type: "string"
+          pattern: '^[^\u0000]*$'
           minLength: 1
           maxLength: 200
         description:
           type: "string"
+          pattern: '^[^\u0000]*$'
           default: ""
     Scene:
       type: "object"
@@ -509,10 +514,12 @@ components:
           format: "uuid"
         title:
           type: "string"
+          pattern: '^[^\u0000]*$'
           minLength: 1
           maxLength: 200
         description:
           type: "string"
+          pattern: '^[^\u0000]*$'
     Frame:
       type: "object"
       required:
@@ -538,6 +545,7 @@ components:
           anyOf:
             - type: "integer"
               minimum: 0
+              maximum: 9223372036854775807
             - type: "null"
     ComparisonIn:
       type: "object"
@@ -576,6 +584,7 @@ components:
           anyOf:
             - type: "string"
               maxLength: 2000
+              pattern: '^[^\u0000]*$'
             - type: "null"
     Finding:
       type: "object"
@@ -607,6 +616,7 @@ components:
           anyOf:
             - type: "string"
               maxLength: 2000
+              pattern: '^[^\u0000]*$'
             - type: "null"
     Comparison:
       type: "object"

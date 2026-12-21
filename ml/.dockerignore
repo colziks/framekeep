@@ -9,3 +9,5 @@
 weights
 *.pt
 *.onnx
+*.pth
+artifacts

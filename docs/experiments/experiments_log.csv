@@ -1,1 +1,53 @@
 date,config,algo_version,split,iou_thr,hardware,precision,recall,fp_per_negative,p50_ms,p95_ms,notes
+2026-12-16,A0-A3,alignment-bench-v1,synthetic,,Intel64 Family 6 Model 165,,,,,,seed=42 / OpenCV 5.1.0 / 960x540 / 6 geometric pairs + 1 no texture / perspective grid error px A0=24.422 A1=13.735 A2=0.392 A3=0.206 / no texture A1-A3 failed as expected
+2026-12-16,ORB-MAGSAC-ECC,align-v1,external-probe,,Intel64 Family 6 Model 165,,,,,,seed=42 / width=960 / first 8 MiB per archive / RC 0 of 4 accepted / KC 2 of 10 accepted / intensity MAE 20.97 to 14.37 and 42.23 to 21.99
+2026-12-16,ORB-MAGSAC,diagnostic-v1,external-probe,,Intel64 Family 6 Model 165,,,,,,Same 14 pairs / 9 with >=12 inliers / 3 low spatial spread and 4 more below correlation 0.65 / no threshold tuning
+2026-12-16,XFeat-smoke,rc3d-v1,external-probe,,Intel64 Family 6 Model 165,,,,,,CPU weights load check / first pair blue channel only / 377 matches / excluded from benchmark
+2026-12-16,ORB-MAGSAC-ECC,align-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,OpenCV 5.1.0 / 100 pairs / 5 ORB accepted / 0 ECC additions / 95 manual
+2026-12-16,4 matchers x 4 transforms + ECC,rc3d-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,OpenCV 4.13.0 / seed 42 / 100 pairs / accepted similarity-affine-RANSAC_H-MAGSAC_H ORB 0-4-5-5 SIFT 0-2-7-4 AKAZE 0-1-5-6 XFeat 0-0-2-2 ECC 0 / all accepted reduced background MAE
+2026-12-16,global,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,OpenCV 5.1 / SIFT proxy median <=3 px and coverage >=55% / 99 eligible / raw 0 ORB 11 XFeat 13
+2026-12-16,local,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,mesh 26 / mesh DIS 42 of 99
+2026-12-16,depth,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,PnP 28 / PnP DIS 56 of 99
+2026-12-16,fine,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,mesh 58 / depth 72 of 99
+2026-12-16,correct,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,local depth correction 72 of 99
+2026-12-16,fusion,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,76 of 99 / median 0.78 px
+2026-12-16,controlled,registration-v1,synthetic,,Intel64 Family 6 Model 165,,,,,,100 real backgrounds / seed 42 / ORB accepted 100 / fine DIS on truth median signal ratio 0.4205
+2026-12-16,controlled-guard,registration-v1,synthetic,,Intel64 Family 6 Model 165,,,,,,100 real backgrounds / seed 42 / guard on truth median signal ratio 1.0
+2026-12-16,guard,registration-v1,RC-3D,,Intel64 Family 6 Model 165,,,,,,76 of 99 / median 0.78 px / median background MAE reduction 62.09%
+2026-12-17,RGB-base,align-v1,RC-3D-close,,Intel64 Family 6 Model 165,,,,63.28,73.49,100 pairs / second and third images / median full difference area 20.94%
+2026-12-17,RGB-LK,align-v2a,RC-3D-close,,Intel64 Family 6 Model 165,,,,88.97,107.26,100 pairs / median full difference area 15.67%
+2026-12-17,RGB-paired,align-v2a,RC-3D-close,,Intel64 Family 6 Model 165,,,,91.34,102.94,median SSIM flagged background 15.805% to 10.815%
+2026-12-17,RGB-base,align-v2,RC-3D-close,,Intel64 Family 6 Model 165,,,,61.84,76.16,refinement disabled / background 15.805% / inside box 78.535%
+2026-12-17,RGB-LK,align-v2,RC-3D-close,,Intel64 Family 6 Model 165,,,,88.00,104.03,final correlation check / background 10.815% / inside box 77.69% / 74 improved and 26 unchanged
+2026-12-17,RGB-LK,align-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,first and third images / same 5 accepted as v1 / 95 manual / no LK corrections retained
+2026-12-17,SIFT-displacement,align-v2,RC-3D-close,,Intel64 Family 6 Model 165,,,,,,median initial displacement 15.98 px over 100 pairs / second image box excluded in both / bbox area 0.26 to 33.68 percent
+2026-12-17,DAv2-Hypersim-smoke,rgb-depth-v1,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,First 3 images / depth only 294 twice then 518 / excluded from timing
+2026-12-17,DAv2-294-combined,rgb-depth-v1,RC-3D-wide,,Intel64 Family 6 Model 165,,,,1553.30,1799,66 of 99 / median 1.08 px / single 55 / median depth time 310.83 ms
+2026-12-17,DAv2-518-combined,rgb-depth-v1,RC-3D-wide,,Intel64 Family 6 Model 165,,,,2586.82,2826,69 of 99 / median 0.95 px / single 58 / PnP alone 3 / median depth time 1347.39 ms
+2026-12-17,mesh-guard,rgb-depth-v1,RC-3D-wide,,Intel64 Family 6 Model 165,,,,570.15,642,58 of 99 / median 1.605 px / timed components in 518 run
+2026-12-17,depth-integration,depth-preview,RC-3D-smoke,,Intel64 Family 6 Model 165,,,,,,seed 42 / 1-01 1-03 4-11 4-32 / ratio 0.10 accepted all four including distorted 1-01
+2026-12-17,depth-integration,depth-v1,RC-3D-smoke,,Intel64 Family 6 Model 165,,,,,,seed 42 / ratio 0.25 / 1-01 manual and 1-03 4-11 4-32 accepted / 4-11 still needs visual check
+2026-12-17,try_alignment-both,align-v2-depth-v1,synthetic,,Intel64 Family 6 Model 165,,,,,,seed 42 / both returned aligned 960x540 images and masks
+2026-12-17,Docker-classical,align-v2,synthetic,,Docker Linux x86_64 CPU,,,,,,Python 3.11.18 / OpenCV 5.1.0 / seed 42 / shift MAE 0.487 / new object ok / blank manual
+2026-12-17,Docker-depth,depth-v1,synthetic,,Docker Linux x86_64 CPU,,,,,,Python 3.11.18 / OpenCV 5.1.0 / seed 42 / shift MAE 0.626 / blank manual / object center lost despite ok
+2026-12-17,Docker-object-check,align-v2-depth-v1,synthetic,,Docker Linux x86_64 CPU,,,,,,seed 42 / case 5 / red pixels in expected disk ideal 1418 classical 1429 depth 0 / whole depth 179 / depth valid fraction 0.989
+2026-12-17,no-DIS,depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,100 cached wide pairs / classical 5 accepted and 4 within 3 px / depth 82 accepted and 41 within 3 px / 21 above 10 px
+2026-12-17,ORB-check,depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,odd dev / even check / accepted 17 and 19 / within 3 px 15 and 16 / none above 10 px
+2026-12-17,ORB-window,depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,7x7 usable area >=55% after inspecting full set / accepted 22 of 100 / 20 within 3 px / 0 above 10 px / all part 4 / cached float16
+2026-12-17,live-check,depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,full inference 4-38 and 4-39 accepted / 1-01 manual / synthetic red disk preserved partly
+2026-12-17,simple-warp,align-v2-depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,100 pairs / cached XFeat and fp16 depth 518 / seed 42 / classical native gate 5 accepted and 4 within 3 px / depth gate applied to both XFeat H and PnP: 3 accepted each all within 3 px / before gate at >=55% coverage and >=8 controls H 13 of 90 and PnP 3 of 94 within 3 px
+2026-12-17,ECC-trace,align-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,100 pairs / seed 42 / ORB accepted 5 / ECC attempted 95 below 0.85 on 88 and nonconvergent on 7 / ECC accepted 0
+2026-12-17,duel,align-v2-depth-v2,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / 20 every fifth pair / SIFT background median px among accepted ORB 0.83 ECC 2.38 XFeat H 0.97 depth 0.71 classical 0.41 / accepted within 3 px 20 12 20 20 20 respectively
+2026-12-17,duel,align-v2-depth-v2,RC-3D-wide,,Intel64 Family 6 Model 165,,,,,,seed 42 / 100 pairs / accepted within 3 px ORB 4 of 5 ECC 0 of 0 XFeat H 3 of 3 depth 20 of 22 classical 4 of 5 / depth visually distorted on 4-20 despite 1.48 px
+2026-12-17,LK-grid,align-v2-trial,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / parts 1-3 / 50 near / 9 configs step win fb cap / common mask fast SSIM <=0.75 / 12-31-0.6-6 reduced median background 8.87 to 7.51 vs 20-21-0.6-6
+2026-12-17,LK-check,align-v2-trial,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / part 4 / 50 near / 12-31-0.6-6 vs original / SSIM <=0.75 median background 12.40 to 11.025 percent / 38 lower 11 tied 1 higher / median ms 95 to 165
+2026-12-17,LK-move,align-v2-trial,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / part 4 / 50 synthetic rotated and shifted squares / LK applied 0 baseline and 1 dense / movement median 3.803 px both
+2026-12-17,LK-stress,align-v2-trial,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / part 4 / 50 near / 4 px shift inserted after global warp / below 2 px on 3 baseline and 8 dense / 0 dense cap3
+2026-12-17,LK-cap3,align-v2-trial,RC-3D-near,,Intel64 Family 6 Model 165,,,,,,seed 42 / part 4 reused / dense cap3 / background median 12.41 / 16 lower 13 tied 21 higher / 174 ms
+2026-12-17,Optuna-orb,align-v2-tuning,dev,,Intel64 Family 6 Model 165,,,,,,Optuna 5.1.0 / seed 42 / 17 near and 17 wide / 48 trials 34 unique / 4000 features match 0.65 reprojection 1.5 min 10 / same accurate count as base
+2026-12-17,Optuna-lk,align-v2-tuning,dev,,Intel64 Family 6 Model 165,,,,,,Optuna 5.1.0 / seed 42 / 17 near / 32 trials 23 unique / step 16 window 21 reverse 0.8 cap 4
+2026-12-17,Optuna-ecc,align-v2-tuning,dev,,Intel64 Family 6 Model 165,,,,,,Optuna 5.1.0 / seed 42 / synthetic 24 positive 12 negative per seed / 32 trials 19 unique / 15 iterations threshold 0.98 / seed 43 baseline and tuned 24 correct 0 wrong
+2026-12-17,Optuna-check,align-v2-tuning,dev,,Intel64 Family 6 Model 165,,,,,,Optuna 5.1.0 / seed 42 / 50 near and 50 wide / base local all median near px 0.541 0.511 0.507 / exact wide 3 each and 1 false accept for all
+2026-12-17,Optuna-motion,align-v2-tuning,dev,,Intel64 Family 6 Model 165,,,,,,Optuna 5.1.0 / seed 42 / 50 synthetic on near / shift 4 px before registration / mean absolute error base 1.375 local 1.381 all 1.417
+2026-12-17,try-alignment-both,align-v2-depth-v2,synthetic,,Intel64 Family 6 Model 165,,,,,,seed 42 / 960x540 / both ok / ORB inliers 636 / XFeat inliers 1319 / depth without DIS
+2026-12-17,alignment-bench-smoke,alignment-bench-v1,synthetic,,Intel64 Family 6 Model 165,,,,,,seed 42 / generated local report after experiment reorganization

@@ -5,24 +5,12 @@ from uuid import UUID
 from fastapi import APIRouter
 
 from ..schemas import Finding, ReviewIn
-from .errors import unimplemented
+from ..services import review_service
+from .dependencies import SessionDep
 
 router = APIRouter(prefix="/api/findings")
 
 
 @router.patch("/{finding_id}/review", operation_id="review_finding")
-
-
-def review_finding(finding_id: UUID, payload: ReviewIn) -> Finding:
-    """Обновляет результат пользовательского ревью.
-
-    Args:
-        finding_id: UUID замечания.
-        payload: Новый статус и комментарий.
-    Returns:
-        Замечание после ревью.
-    Calls:
-        review_service.review_finding.
-    """
-    # TODO
-    unimplemented()
+def review_finding(finding_id: UUID, payload: ReviewIn, session: SessionDep) -> Finding:
+    return review_service.review_finding(session, finding_id, payload)
