@@ -1,7 +1,7 @@
 """Чтение и запись файлов на локальных томах."""
 
 from dataclasses import dataclass
-from io import SEEK_END
+from io import SEEK_CUR
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import BinaryIO
@@ -48,16 +48,16 @@ def _decode_frame(path: Path) -> StoredFrame:
             if image.format == "PNG":
                 _verify_png(path)
             return StoredFrame(*image.size)
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+    except (OSError, ValueError, SyntaxError, IndexError, Image.DecompressionBombError) as exc:
         raise InvalidImage("Ожидается корректное изображение PNG, JPEG или WebP.") from exc
 
 
 def _verify_png(path: Path) -> None:
     with path.open("rb") as stream, Image.open(stream, formats=("PNG",)) as png:
         png.verify()
-        # Pillow прекращает проверку перед CRC завершающего блока IEND.
-        stream.seek(-len(_PNG_IEND), SEEK_END)
-        if stream.read() != _PNG_IEND:
+        # Pillow останавливается после 8-байтового заголовка первого IEND, перед CRC.
+        stream.seek(-8, SEEK_CUR)
+        if stream.read(len(_PNG_IEND) + 1) != _PNG_IEND:
             raise ValueError("Повреждён завершающий блок PNG.")
 
 

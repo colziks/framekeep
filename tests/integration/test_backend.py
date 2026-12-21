@@ -29,6 +29,9 @@ from sqlalchemy.schema import CreateSchema, DropSchema
 
 from tests.fixtures.images import image_bytes
 
+_MULTIPART_HEADERS = {"Content-Type": "multipart/form-data; boundary=test"}
+_FILE_PART = b'--test\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\n\r\n'
+
 
 @pytest.fixture
 def sessions(monkeypatch, tmp_path):
@@ -123,18 +126,26 @@ def _check_schema(response, name):
     validator.validate(response.json())
 
 
-def test_scene_and_upload(client, scene, tmp_path):
+def _assert_no_uploads(sessions, tmp_path):
+    assert not list((tmp_path / "uploads").glob("*"))
+    with sessions() as session:
+        assert session.scalar(select(TakeRow)) is None
+        assert session.scalar(select(FrameRow)) is None
+
+
+@pytest.mark.parametrize(("timecode", "expected"), [("10", 10), ("0", 0), ("", None)])
+def test_scene_and_upload(client, scene, tmp_path, timecode, expected):
     assert client.get("/api/scenes").json() == [scene]
     data = image_bytes()
-    response = _upload(client, scene, data, timecode_ms="10")
+    response = _upload(client, scene, data, timecode_ms=timecode)
     assert response.status_code == 201
     _check_schema(response, "Frame")
     frame = response.json()
-    assert (frame["width"], frame["height"], frame["timecode_ms"]) == (16, 12, 10)
+    assert (frame["width"], frame["height"], frame["timecode_ms"]) == (16, 12, expected)
     assert (tmp_path / "uploads" / frame["id"]).read_bytes() == data
 
 
-def test_rejected_uploads(client, scene, tmp_path):
+def test_rejected_uploads(client, scene, sessions, tmp_path):
     for data, status in [(b"fake", 415), (image_bytes()[:-12], 415), (b"x" * (1024**2 + 1), 413)]:
         response = _upload(client, scene, data)
         assert response.status_code == status
@@ -142,7 +153,7 @@ def test_rejected_uploads(client, scene, tmp_path):
     for value in (-1, 2**63):
         assert _upload(client, scene, image_bytes(), timecode_ms=value).status_code == 422
     assert _upload(client, {"id": uuid4()}, image_bytes()).status_code == 404
-    assert not list((tmp_path / "uploads").iterdir())
+    _assert_no_uploads(sessions, tmp_path)
 
 
 def test_upload_at_limit_excludes_multipart_headers(client, scene, monkeypatch):
@@ -153,21 +164,45 @@ def test_upload_at_limit_excludes_multipart_headers(client, scene, monkeypatch):
     assert _upload(client, scene, data + b"x").status_code == 413
 
 
+def test_incomplete_multipart_rejected(client, scene, sessions, tmp_path):
+    timecode = b'\r\n--test\r\nContent-Disposition: form-data; name="timecode_ms"\r\n\r\n314'
+    response = client.post(
+        f"/api/scenes/{scene['id']}/takes",
+        headers=_MULTIPART_HEADERS,
+        content=_FILE_PART + image_bytes() + timecode,
+    )
+    assert response.status_code == 422
+    _check_schema(response, "ErrorResponse")
+    _assert_no_uploads(sessions, tmp_path)
+
+
 @pytest.mark.anyio
 async def test_upload_stops_before_reading_entire_body(scene):
     async def chunks():
-        yield b'--test\r\nContent-Disposition: form-data; name="file"; filename="a.png"\r\n\r\n'
+        yield _FILE_PART
         yield b"x" * (1024**2 + 1)
         pytest.fail("После превышения лимита тело запроса не должно дочитываться")
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post(
             f"/api/scenes/{scene['id']}/takes",
-            headers={"Content-Type": "multipart/form-data; boundary=test"},
+            headers=_MULTIPART_HEADERS,
             content=chunks(),
         )
     assert response.status_code == 413
     _check_schema(response, "ErrorResponse")
+
+
+def _database_unavailable(*_args):
+    raise SQLAlchemyError("database unavailable")
+
+
+def test_insert_failure_removes_upload_while_db_unavailable(client, scene, sessions, tmp_path, monkeypatch):
+    event.listen(sessions, "before_flush", _database_unavailable, once=True)
+    monkeypatch.setattr(scene_repo, "get_frame_scene_id", _database_unavailable)
+    with pytest.raises(SQLAlchemyError, match="database unavailable"):
+        _upload(client, scene, image_bytes())
+    _assert_no_uploads(sessions, tmp_path)
 
 
 def test_rollback_removes_upload(client, scene, sessions, tmp_path):
@@ -177,19 +212,13 @@ def test_rollback_removes_upload(client, scene, sessions, tmp_path):
 
     with pytest.raises(RuntimeError, match="commit failed"):
         _upload(client, scene, image_bytes())
-    assert not list((tmp_path / "uploads").iterdir())
-    with sessions() as session:
-        assert session.scalar(select(TakeRow)) is None
-        assert session.scalar(select(FrameRow)) is None
+    _assert_no_uploads(sessions, tmp_path)
 
 
 @pytest.mark.parametrize("can_verify", [True, False])
 def test_lost_commit_confirmation_preserves_file(client, scene, sessions, tmp_path, monkeypatch, can_verify):
-    def unavailable(*_args):
-        raise SQLAlchemyError("database unavailable")
-
     if not can_verify:
-        monkeypatch.setattr(scene_repo, "get_frame_scene_id", unavailable)
+        monkeypatch.setattr(scene_repo, "get_frame_scene_id", _database_unavailable)
 
     @event.listens_for(sessions, "after_commit", once=True)
     def lose_confirmation(_session):
@@ -297,6 +326,8 @@ def test_png_ranges(client, reference_png):
     url = reference_png.artifacts.reference
     part = client.get(url, headers={"Range": "bytes=0-15"})
     assert part.status_code == 206
+    assert part.headers["accept-ranges"] == "bytes"
+    assert part.headers["content-type"] == "image/png"
     assert part.headers["content-range"] == f"bytes 0-15/{len(data)}"
     assert part.content == data[:16]
     multi = client.get(url, headers={"Range": "bytes=0-7,16-23"})

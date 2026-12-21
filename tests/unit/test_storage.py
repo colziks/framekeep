@@ -8,6 +8,9 @@ from app.integrations import storage
 
 from tests.fixtures.images import image_bytes
 
+_PNG = image_bytes()
+_EMPTY_ICCP = bytes.fromhex("00000000 69434350 a589193e")
+
 
 @pytest.mark.parametrize("image_format", ["PNG", "JPEG", "WEBP"])
 def test_save_frame_preserves_original_at_size_limit(tmp_path: Path, image_format: str) -> None:
@@ -20,9 +23,9 @@ def test_save_frame_preserves_original_at_size_limit(tmp_path: Path, image_forma
     assert (tmp_path / str(frame_id)).read_bytes() == data
 
 
-def _png_with_bad_idat_crc() -> bytes:
-    data = bytearray(image_bytes())
-    data[-13] ^= 1  # Последний байт CRC блока IDAT перед 12-байтовым IEND.
+def _png_with_bad_crc(offset: int) -> bytes:
+    data = bytearray(_PNG)
+    data[offset] ^= 1
     return bytes(data)
 
 
@@ -31,10 +34,13 @@ def _png_with_bad_idat_crc() -> bytes:
     [
         pytest.param(b"invalid", id="invalid"),
         pytest.param(image_bytes("GIF"), id="gif"),
-        pytest.param(image_bytes()[:45], id="truncated-idat"),
-        pytest.param(image_bytes()[:-12], id="missing-iend"),
-        pytest.param(image_bytes()[:-1], id="truncated-iend-crc"),
-        pytest.param(_png_with_bad_idat_crc(), id="bad-idat-crc"),
+        pytest.param(_PNG[:45], id="truncated-idat"),
+        pytest.param(_PNG[:-12], id="missing-iend"),
+        pytest.param(_PNG[:-1], id="truncated-iend-crc"),
+        pytest.param(_png_with_bad_crc(-13), id="bad-idat-crc"),
+        pytest.param(_png_with_bad_crc(-1) + _PNG[-12:], id="bad-crc-before-second-iend"),
+        pytest.param(_PNG + _PNG, id="concatenated-png"),
+        pytest.param(_PNG[:-12] + _EMPTY_ICCP + _PNG[-12:], id="empty-iccp"),
     ],
 )
 def test_invalid_image_leaves_no_files(tmp_path: Path, data: bytes) -> None:

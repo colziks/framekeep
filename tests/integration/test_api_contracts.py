@@ -3,6 +3,7 @@ from uuid import uuid4
 
 import pytest
 from app import schemas
+from app.api.upload import TakeUpload
 from app.main import app as backend
 from fastapi import FastAPI
 from fastapi.openapi.utils import get_openapi
@@ -70,6 +71,37 @@ def test_backend_dto_fields_match_openapi() -> None:
         actual = adapter.json_schema(mode="validation" if name.endswith("In") else "serialization")
         refs = actual.pop("$defs", {})
         assert _dto_contract(actual, refs) == _dto_contract(expected, spec), name
+
+
+def test_upload_matches_openapi() -> None:
+    body = backend.openapi()["paths"]["/api/scenes/{scene_id}/takes"]["post"]["requestBody"]
+    assert body["required"]
+    expected = _dto_contract(body["content"]["multipart/form-data"]["schema"], {})
+    actual = _dto_contract(TakeUpload.model_json_schema(), {})
+    actual["properties"]["file"].pop("contentMediaType", None)
+    # Отсутствие поля в multipart соответствует None в DTO.
+    fields = expected["properties"]
+    fields["timecode_ms"] = {"anyOf": [fields["timecode_ms"], {"type": "null"}]}
+    assert actual == expected
+
+
+def test_png_ranges_match_openapi() -> None:
+    operation = backend.openapi()["paths"]["/api/comparisons/{comparison_id}/artifacts/{kind}"]["get"]
+    headers = {p["name"]: p for p in operation["parameters"] if p["in"] == "header"}
+    text = {"type": "string"}
+    for name in ("Range", "If-Range"):
+        assert not headers[name].get("required")
+        assert headers[name]["schema"] == text
+
+    responses = operation["responses"]
+    for code in ("200", "206"):
+        assert responses[code]["headers"]["Accept-Ranges"]["schema"] == {**text, "const": "bytes"}
+    for code in ("206", "416"):
+        assert responses[code]["headers"]["Content-Range"]["schema"] == text
+    for media in ("image/png", "multipart/byteranges"):
+        assert responses["206"]["content"][media]["schema"] == {**text, "format": "binary"}
+    assert responses["400"]["content"]["text/plain"]["schema"] == text
+    assert "content" not in responses["416"]
 
 
 def test_ml_job_stub_validates_uuid() -> None:

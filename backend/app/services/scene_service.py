@@ -39,13 +39,16 @@ def upload_take(
                 raise NotFound("Сцена не найдена.")
 
             stored = storage.save_frame(settings.uploads_dir, frame_id, stream, settings.max_upload_bytes)
-            cleanup.callback(_remove_uncommitted, session, settings, scene_id, frame_id)
+            cleanup.callback(storage.remove_frame, settings.uploads_dir, frame_id)
             take = TakeRow(id=uuid4(), scene_id=scene_id)
             frame = FrameRow(
                 id=frame_id, take_id=take.id, width=stored.width, height=stored.height, timecode_ms=timecode_ms,
             )
             scene_repo.insert_take_and_frame(session, take, frame)
             result = Frame.model_validate(frame, from_attributes=True)
+            # Только при выходе из session.begin() возможен COMMIT с неизвестным исходом.
+            cleanup.pop_all()
+            cleanup.callback(_remove_uncommitted, session, settings, scene_id, frame_id)
         cleanup.pop_all()
     return result
 

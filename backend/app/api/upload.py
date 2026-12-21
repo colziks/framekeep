@@ -1,10 +1,10 @@
 """Ограничение размера кадра при разборе multipart."""
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import AsyncExitStack
 
 from fastapi import Request, UploadFile
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ValidationError, field_validator
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 from ..errors import InvalidRequest, UploadTooLarge
@@ -16,11 +16,27 @@ class TakeUpload(BaseModel):
     file: UploadFile
     timecode_ms: TimecodeMs | None = None
 
+    @field_validator("timecode_ms", mode="before")
+    @classmethod
+    def _empty_timecode(cls, value: object) -> object:
+        return None if value == "" else value
+
 
 class _FrameParser(MultiPartParser):
     def __init__(self, request: Request, limit: int) -> None:
-        super().__init__(request.headers, request.stream(), max_files=1, max_fields=1)
+        super().__init__(request.headers, self._checked_stream(request), max_files=1, max_fields=1)
         self.remaining = limit
+        self._complete = False
+
+    def on_end(self) -> None:
+        self._complete = True
+
+    async def _checked_stream(self, request: Request) -> AsyncGenerator[bytes, None]:
+        async for chunk in request.stream():
+            yield chunk
+        # При ошибке чтения Starlette закрывает и незавершённые файлы.
+        if not self._complete:
+            raise MultiPartException("Нет завершающей границы multipart.")
 
     def on_part_data(self, data: bytes, start: int, end: int) -> None:
         # Starlette применяет max_part_size только к текстовым полям.
