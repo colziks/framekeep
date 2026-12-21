@@ -11,7 +11,11 @@ RUN groupadd --gid 10001 framekeep \
 
 COPY pyproject.toml ml.yaml ./
 COPY ml_app ./ml_app
-RUN python -m pip install .
+ARG ALIGNMENT_BACKEND=classical
+RUN if [ "$ALIGNMENT_BACKEND" = depth ]; then \
+        python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.6" "torchvision>=0.21" && \
+        python -m pip install ".[alignment]"; \
+    else python -m pip install .; fi
 
 USER framekeep
 EXPOSE 8001

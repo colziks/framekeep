@@ -21,17 +21,24 @@ def test_openapi_matches_registered_routes(app: FastAPI) -> None:
     spec = response.json()
     validate(spec)
 
-    runtime = get_openapi(title=app.title, version=app.version, routes=app.routes)
+    runtime = get_openapi(
+        title=app.title,
+        version=app.version,
+        routes=app.routes,
+    )
+
     registered = {
         (path, method): operation["operationId"]
         for path, methods in runtime["paths"].items()
         for method, operation in methods.items()
     }
+
     specified = {
         (path, method): operation["operationId"]
         for path, methods in spec["paths"].items()
         for method, operation in methods.items()
     }
+
     assert registered == specified
     assert client.get("/health").json()["status"] == "ok"
 
@@ -104,14 +111,26 @@ def test_png_ranges_match_openapi() -> None:
     assert "content" not in responses["416"]
 
 
-def test_ml_job_stub_validates_uuid() -> None:
-    client = TestClient(ml)
+def test_ml_job_validates_uuid(monkeypatch, tmp_path) -> None:
+    monkeypatch.setenv("UPLOADS_DIR", str(tmp_path / "uploads"))
+    monkeypatch.setenv("ARTIFACTS_DIR", str(tmp_path / "artifacts"))
+
     request = {
         "job_id": str(uuid4()),
         "reference_frame_id": str(uuid4()),
         "candidate_frame_id": str(uuid4()),
     }
-    assert client.post("/api/jobs", json=request).status_code == 501
-    response = client.post("/api/jobs", json={**request, "job_id": "invalid"})
-    assert response.status_code == 422
-    assert response.json()["detail"]["code"] == "validation_error"
+
+    with TestClient(ml) as client:
+        response = client.post("/api/jobs", json=request)
+
+        assert response.status_code == 404
+        assert response.json()["detail"]["code"] == "frame_not_found"
+
+        response = client.post(
+            "/api/jobs",
+            json={**request, "job_id": "invalid"},
+        )
+
+        assert response.status_code == 422
+        assert response.json()["detail"]["code"] == "validation_error"
