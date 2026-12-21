@@ -1,13 +1,14 @@
 """Воспроизводимая оценка Framekeep (зона: Иван). Один запуск = одна строка в experiments_log.csv.
 
-Формат данных (предложение, согласовать с Кристиной и Варварой):
-  * разметка — CSV, см. docs/experiments/annotation_format.md; bbox_xywh хранится в пикселях ИСХОДНОГО эталона A;
-  * реальный пайплайн подключается адаптером tests/metrics/adapters.py:pipeline_compare;
+Формат данных:
+  * разметка — data/annotations/pairs.csv (описание в data/annotations/README.md);
+    bbox_xywh задан в рабочем кадре эталона A шириной ANNOTATION_WIDTH;
   * предиктор получает пути кадров и возвращает словарь
       {"status": "done" | "needs_manual_alignment",
-       "algo_version": str,                   # необязательно, попадает в лог
-       "scale_to_original": float,            # здесь: ширина исходника / ширина рабочего кадра
-       "findings": [{"bbox_xywh": [x, y, w, h], "score": float}, ...]}   # bbox в рабочем кадре.
+       "algo_version": str,       # необязательно, попадает в лог
+       "frame_width": int,        # ширина кадра, в котором заданы bbox
+       "findings": [{"bbox_xywh": [x, y, w, h], "score": float}, ...]}
+    Рамки предсказаний приводятся к ширине разметки, поэтому предиктор может работать в любом разрешении.
 
 Метрики (IoU >= iou_thr, жадное сопоставление по убыванию IoU):
   * precision = TP / (TP + FP) по ВСЕМ парам: тревога на негативной паре тоже ложная;
@@ -34,7 +35,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 LOG_COLUMNS = ["date", "config", "algo_version", "split", "iou_thr", "hardware", "precision", "recall",
                "fp_per_negative", "p50_ms", "p95_ms", "notes"]
-REQUIRED = ["pair_id", "scene_id", "case_type", "is_negative", "split", "ref_path", "cand_path", "bbox_xywh"]
+REQUIRED = ["pair_id", "scene_id", "split", "is_positive", "change_type", "frame_a", "frame_b", "bbox_xywh"]
+ANNOTATION_WIDTH = 960
 BBox = list[float]
 
 
@@ -48,12 +50,6 @@ class Pair:
     ref_path: str
     cand_path: str
     gt_boxes: list[BBox]
-    difficulty: str = ""
-    scenario_ok: bool = False
-
-    @property
-    def effective_negative(self) -> bool:
-        return self.is_negative or self.scenario_ok
 
 
 @dataclass
@@ -116,12 +112,14 @@ def load_pairs(path: Path) -> list[Pair]:
             boxes = json.loads(row["bbox_xywh"] or "[]")
             if any(len(b) != 4 or b[2] <= 0 or b[3] <= 0 for b in boxes):
                 raise ValueError(f"Строка {n} ({row['pair_id']}): bbox должен быть [x, y, w>0, h>0]")
-            p = Pair(row["pair_id"], row["scene_id"], row["case_type"], _flag(row["is_negative"]),
-                     row["split"], row["ref_path"], row["cand_path"], boxes, row.get("difficulty", ""),
-                     _flag(row.get("scenario_ok", "")))
+            positive = str(row["is_positive"]).strip().lower()
+            if positive not in {"true", "false"}:
+                raise ValueError(f"Строка {n} ({row['pair_id']}): is_positive должен быть True или False")
+            p = Pair(row["pair_id"], row["scene_id"], row["change_type"], positive == "false",
+                     row["split"], row["frame_a"], row["frame_b"], boxes)
             if p.is_negative and boxes:
                 raise ValueError(f"Строка {n} ({p.pair_id}): негативная пара не должна иметь bbox")
-            if not p.effective_negative and not boxes:
+            if not p.is_negative and not boxes:
                 raise ValueError(f"Строка {n} ({p.pair_id}): у позитивной пары нет bbox")
             pairs.append(p)
     ids = [p.pair_id for p in pairs]
@@ -132,7 +130,7 @@ def load_pairs(path: Path) -> list[Pair]:
 
 def to_prediction(raw: dict, time_ms: float | None = None) -> Prediction:
     findings = raw.get("findings", []) if raw.get("status") == "done" else []
-    return Prediction(raw["status"], float(raw.get("scale_to_original", 1.0)),
+    return Prediction(raw["status"], float(ANNOTATION_WIDTH / raw["frame_width"] if findings else 1.0),
                       [list(map(float, f["bbox_xywh"])) for f in findings],
                       [float(f.get("score", 0.0)) for f in findings], time_ms)
 
@@ -149,12 +147,12 @@ def evaluate(pairs: list[Pair], predict, iou_thr: float = 0.3) -> Result:
         if pred.time_ms is not None:
             times.append(pred.time_ms)
         align_failed += pred.status != "done"
-        boxes = [[v * pred.scale for v in b] for b in pred.boxes]  # рабочий кадр -> исходник
-        gt = [] if p.effective_negative else p.gt_boxes
+        boxes = [[v * pred.scale for v in b] for b in pred.boxes]  # кадр предиктора -> разметка
+        gt = [] if p.is_negative else p.gt_boxes
         matched, extra_p, miss_g = match_boxes(boxes, gt, iou_thr)
         tp, fp, fn = len(matched), len(extra_p), len(miss_g)
         TP, FP, FN = TP + tp, FP + fp, FN + fn
-        if p.effective_negative:
+        if p.is_negative:
             n_neg += 1
             neg_alarms += fp
         else:
@@ -166,9 +164,9 @@ def evaluate(pairs: list[Pair], predict, iou_thr: float = 0.3) -> Result:
         res.per_pair.append({"pair_id": p.pair_id, "case_type": p.case_type, "status": pred.status,
                              "tp": tp, "fp": fp, "fn": fn})
         base = {"pair_id": p.pair_id, "case_type": p.case_type}
-        res.failures += [{**base, "kind": "FP", "bbox_orig": boxes[i], "score": pred.scores[i]}
+        res.failures += [{**base, "kind": "FP", "bbox_xywh": boxes[i], "score": pred.scores[i]}
                          for i in extra_p]
-        res.failures += [{**base, "kind": "FN", "bbox_orig": gt[j], "align_failed": pred.status != "done"}
+        res.failures += [{**base, "kind": "FN", "bbox_xywh": gt[j], "align_failed": pred.status != "done"}
                          for j in miss_g]
     res.metrics = {
         "n_pairs": len(pairs), "n_positive": n_pos, "n_negative": n_neg,
@@ -188,7 +186,7 @@ def evaluate(pairs: list[Pair], predict, iou_thr: float = 0.3) -> Result:
 def append_log(path: Path, row: dict) -> None:
     new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=LOG_COLUMNS)
+        w = csv.DictWriter(f, fieldnames=LOG_COLUMNS, lineterminator="\n")
         if new:
             w.writeheader()
         w.writerow({k: ("" if row.get(k) is None else row[k]) for k in LOG_COLUMNS})
@@ -241,6 +239,11 @@ def main(argv: list[str] | None = None) -> dict:
     pairs = [p for p in all_pairs if a.split == "all" or p.split == a.split]
     if not pairs:
         sys.exit(f"Нет пар для split={a.split}")
+    if not a.predictions:
+        missing = [f for p in pairs for f in (p.ref_path, p.cand_path) if not (ROOT / f).is_file()]
+        if missing:
+            sys.exit(f"Не найдено кадров: {len(missing)}, первый: {missing[0]}. "
+                     "Распакуйте framekeep_raw.zip в корень репозитория.")
     algo = "from_file"
     if a.predictions:
         stored = json.loads(Path(a.predictions).read_text(encoding="utf-8"))
