@@ -1,7 +1,9 @@
-.PHONY: install run run-ml test lint eval fixtures
+.PHONY: install migrate run run-ml test lint eval fixtures
 install:
 	pip install -e "backend[dev]" -e ml
-run:
+migrate:
+	cd backend && alembic upgrade head
+run: migrate
 	cd backend && uvicorn app.main:app --reload
 run-ml:
 	cd ml && uvicorn ml_app.main:app --port 8001 --workers 1
