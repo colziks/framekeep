@@ -149,3 +149,19 @@ def test_algo_version_from_predictor_goes_to_log(tmp_path, monkeypatch):
     with open(log, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert rows[0]["algo_version"] == "fake-9"
+
+
+def test_read_works_with_non_ascii_path(tmp_path):
+    import cv2
+    import numpy as np
+
+    folder = tmp_path / "Рабочий стол"
+    folder.mkdir()
+    _, buf = cv2.imencode(".png", np.full((20, 30, 3), 7, np.uint8))
+    (folder / "кадр.png").write_bytes(buf.tobytes())
+    assert adapters._read(str(folder / "кадр.png")).shape == (20, 30, 3)
+    try:
+        adapters._read(str(folder / "нет.png"))
+        raise AssertionError("ожидали FileNotFoundError")
+    except FileNotFoundError:
+        pass

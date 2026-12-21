@@ -6,15 +6,25 @@
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def _read(path: str):
+    """Читает кадр через numpy: cv2.imread на Windows не открывает пути с кириллицей («Рабочий стол»).
+
+    imdecode с IMREAD_COLOR, как и imread, применяет EXIF-ориентацию.
+    """
     p = Path(path)
-    img = cv2.imread(str(p if p.is_absolute() else ROOT / p))  # IMREAD_COLOR применяет EXIF-ориентацию
+    p = p if p.is_absolute() else ROOT / p
+    try:
+        data = np.fromfile(p, np.uint8)
+    except OSError as e:
+        raise FileNotFoundError(path) from e
+    img = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
     if img is None:
-        raise FileNotFoundError(path)
+        raise FileNotFoundError(f"{path}: файл не найден или не является изображением")
     return img
 
 

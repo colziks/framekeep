@@ -26,3 +26,5 @@ python -m tests.metrics.sweep --annotations data/annotations/pairs.csv --predict
 
 Предиктор запускается один раз на пару, затем перебираются top-k и минимальный score. Строка с `+` в колонке
 `targets_met` достигает целей плана. Выбранные значения фиксируются до запуска на test.
+
+Эксперимент E3 (детектор как фильтр) и его результаты: [e3_results.md](e3_results.md).

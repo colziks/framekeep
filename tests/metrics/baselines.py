@@ -4,16 +4,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from tests.metrics.adapters import _read
+
 ALGO_VERSION = "absdiff-0.2"
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def _read(path: str):
-    p = Path(path)
-    img = cv2.imread(str(p if p.is_absolute() else ROOT / p))
-    if img is None:
-        raise FileNotFoundError(path)
-    return img
 
 
 def _gray(img, size):
