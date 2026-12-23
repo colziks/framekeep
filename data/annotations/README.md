@@ -1,3 +1,5 @@
 # Разметка
-Формат (CSV/JSON) согласуют Кристина, Варвара и Иван. Минимальные поля: `pair_id`, `scene_id`, `case_type`, `is_negative`, `split` (dev/test), пути к кадрам, зоны `bbox_xywh`, `difficulty`, `scenario_ok`.
-Split делается по сценам, final test заморожен заранее. Фото в git не коммитятся.
+
+- [Набор Indoor Scene и разметка пар](README-feat-data-annotations.md)
+- [Формат ввода для оценки качества](../../docs/experiments/annotation_format.md)
+- [Первоначальное предложение по формату разметки](README-feat-metrics-evaluation.md)
